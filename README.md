@@ -7,6 +7,7 @@
 ## 维护
 
 - `content/workstreams.json` 管理阶段、项目、背景和里程碑。`content/workstream-materials.json` 关联具体 Demo、图片和阅读材料。
+- `content/metrics.json` 保存项目指标、时间范围、原图与来源。试用期按答辩读数展示，FY27 S2 按基线、参照值和目标展示。
 - `content/prototypes.json` 和 `docs/apps/` 保存从项目代码迁移的公开演示入口和运行文件。演示使用示例数据。企业代码组的源码提交和来源记录存放在私有工作档案。
 - `content/cases.json`、`fieldwork.json`、`materials.json`、`posters.json`、`figures.json`、`demos.json` 和 `records.json` 提供专题资料、原型片段与个人档案导读。
 - 在仓库根目录运行 `python3 build.py` 生成站点并校验站内链接，运行 `python3 -m http.server --directory docs` 在本地浏览。

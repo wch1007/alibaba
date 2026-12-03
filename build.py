@@ -26,6 +26,7 @@ plan = load("workstreams")
 streams = {w["slug"]: w for w in plan["projects"]}
 phases = plan["phases"]
 stream_assets = load("workstream-materials")
+metrics = load("metrics")
 apps = load("prototypes")
 phase_names = {key: phase["title"] for phase in phases for key in phase["projects"]}
 e = escape
@@ -141,10 +142,51 @@ def phase_directory(root):
     return "".join(sections)
 
 
+def metric_cards(m):
+    cards = "".join(f'<div><dt>{e(label)}</dt><dd>{e(value)}</dd><dd class="metric-caption">{e(context)}</dd></div>'
+                    for label, value, context in m["highlights"])
+    return f'<section class="metric-summary" id="metrics"><header><h2>核心指标</h2><span>{e(m["period"])}</span></header><dl>{cards}</dl><a href="#metric-details">查看指标明细与原图 ↓</a></section>'
+
+
+def metric_table(group):
+    headers = "".join(f'<th scope="col">{e(h)}</th>' for h in group["columns"])
+    rows = []
+    for label, *cells in group["rows"]:
+        rows.append(f'<tr><th scope="row">{e(label)}</th>' + "".join(f'<td>{e(cell)}</td>' for cell in cells) + "</tr>")
+    return f'<div class="metric-scroll" role="region" aria-label="{e(group["title"],quote=True)}" tabindex="0"><table><caption>{e(group["title"])}</caption><thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+
+
+def metric_evidence(m, record):
+    groups = [[] for group in m["groups"]]
+    for fig in m["figures"]:
+        uri = "../assets/" + fig["file"]
+        groups[fig["group"]].append(f'<figure class="metric-figure"><a data-zoom href="{uri}"><img loading="lazy" width="{fig["width"]}" height="{fig["height"]}" src="{uri}" alt="{e(fig["alt"],quote=True)}"></a><figcaption><strong>{e(fig["title"])}</strong><span>{e(fig["caption"])}</span><a class="textlink" href="{uri}" target="_blank" rel="noopener">打开原尺寸图片 ↗</a></figcaption></figure>')
+    details = "".join("".join(charts)+metric_table(group) for charts, group in zip(groups, m["groups"]))
+    notes = "".join(f'<p class="metric-note">{e(note)}</p>' for note in m.get("notes", []))
+    sources = "".join(f'<a data-metric-source="{e(path,quote=True)}" href="{private_login(path)}">{e(label)}</a>' for label, path in m["sources"])
+    reference = "四个项目的共同 OKR" if record == "okr" else "三个项目的答辩结果"
+    return f'<section class="metric-details" id="metric-details"><h2>指标明细与原图</h2>{details}{notes}<div class="metric-sources"><a href="../records/{record}.html#targets">{reference}</a><span>原始依据（私有）</span>{sources}</div></section>'
+
+
+def record_metrics(slug):
+    if slug == "okr":
+        return '<section class="metric-details" id="targets"><h2>四个项目的共同 OKR</h2>' + metric_table(metrics["shared"]) + '</section>'
+    if slug == "probation":
+        group = {"title":"10 月答辩 · 三项工作的验证结果","columns":["项目","答辩指标","验证范围"],"rows":[]}
+        for key in phases[0]["projects"]:
+            m = metrics["projects"][key]
+            label, value, _ = m["highlights"][0]
+            group["rows"].append([streams[key]["title"], label + " " + value, m["period"]])
+        return '<section class="metric-details" id="targets"><h2>答辩结果</h2>' + metric_table(group) + '</section>'
+    return ""
+
+
 def workstream_page(w):
     key = w["slug"]
     asset = stream_assets[key]
-    entries = [("context","产品切入点"),("my-work","我的工作"),("decisions","产品取舍"),("demo","产品演示"),("milestones","项目节奏"),("sources","项目资料")]
+    m = metrics["projects"][key]
+    record = "probation" if key in phases[0]["projects"] else "okr"
+    entries = [("metrics","核心指标"),("context","产品切入点"),("my-work","我的工作"),("decisions","产品取舍"),("metric-details","指标明细与原图"),("demo","产品演示"),("milestones","项目节奏"),("sources","项目资料")]
     links = "".join(f'<a class="button outline" href="../{e(url,quote=True)}">{e(title)} ↗</a>' for title,url in asset["links"])
     gallery = figure_gallery([next(f for f in figures if f["file"]==file) for file in asset["figures"]])
     screen = ""
@@ -162,11 +204,11 @@ def workstream_page(w):
     topics = "".join(doc_row("../projects/"+slug+".html","专题",by_slug[slug]["title"],"专题资料") for slug in w["legacy"] if slug!="onboarding")
     raw = private_login("项目主线/"+key+".md")
     return f'''{crumb("项目目录","../projects/index.html",phase_names[key])}<header class="project-lead"><h1>{e(w["title"])}</h1><p>{e(w["summary"])}</p></header>
-<div class="doc-layout"><article class="reading"><div class="decision-brief">
+<div class="doc-layout"><article class="reading">{metric_cards(m)}<div class="decision-brief">
 <section id="context"><h2>产品切入点</h2><p>{e(w["background"])}</p></section>
 <section id="my-work"><h2>我的工作</h2><ul>{work}</ul></section>
 <section id="decisions"><h2>产品取舍</h2><div>{choices}</div></section>{evidence}</div>
-<section id="demo"><h2>产品演示</h2><div class="actions">{links}</div>{screen}{gallery}</section>
+{metric_evidence(m,record)}<section id="demo"><h2>产品演示</h2><div class="actions">{links}</div>{screen}{gallery}</section>
 <section id="milestones"><h2>项目节奏</h2>{timeline({"milestones":timeline_rows})}</section>
 <section id="sources"><h2>项目资料</h2>{files}{topics}<div class="sourcebox"><a class="textlink" data-stream-source="{key}" href="{raw}">查看本项目的语雀原文与源码（私有）</a></div></section></article>{outline(entries)}</div>'''
 
@@ -287,10 +329,12 @@ def record_page(r):
     originals = "".join(f'<a class="materialrow" data-record-original="{key}" href="{private_login("records/"+key+".md")}"><span class="type">原文</span><strong>{e(title)}</strong><small>登录 GitHub 阅读</small></a>' for key,title in r["sources"])
     related = stream_links(phases[0]["projects"] if r["slug"]=="probation" else (
         phases[1]["projects"] if r["slug"]=="okr" else list(streams)), "../")
+    target = record_metrics(r["slug"])
+    entries = [("overview",record_heading)] + ([("targets","指标对照")] if target else []) + [("originals","语雀原文归档"),("related","相关项目")]
     return f'''{crumb("个人工作记录","index.html",r["title"])}{pagehead(r["title"],r["summary"])}
 <div class="doc-layout"><article class="article"><section id="overview"><h2>{e(record_heading)}</h2>{''.join('<p>'+e(t)+'</p>' for t in r["paragraphs"])}</section>
-<section id="originals"><h2>语雀原文归档</h2>{probation_figure("../") if r["slug"]=="probation" else ""}{originals}</section>
-<section id="related"><h2>相关项目</h2>{related}</section></article>{outline([("overview",record_heading),("originals","语雀原文归档"),("related","相关项目")])}</div>'''
+{target}<section id="originals"><h2>语雀原文归档</h2>{probation_figure("../") if r["slug"]=="probation" else ""}{originals}</section>
+<section id="related"><h2>相关项目</h2>{related}</section></article>{outline(entries)}</div>'''
 
 
 def library():
@@ -343,6 +387,14 @@ def about():
 def validate_content():
     ids = [key for phase in phases for key in phase["projects"]]
     assert len(ids) == len(set(ids)) == len(streams) and set(ids) == set(stream_assets) == set(streams)
+    assert set(ids) == set(metrics["projects"])
+    for m in metrics["projects"].values():
+        assert len(m["highlights"]) == 3 and m["groups"] and m["sources"]
+        for group in m["groups"] + [metrics["shared"]]:
+            assert group["rows"] and all(len(row) == len(group["columns"]) for row in group["rows"])
+        for fig in m["figures"]:
+            assert fig["alt"] and fig["caption"] and (OUT/"assets"/fig["file"]).is_file()
+            assert 0 <= fig["group"] < len(m["groups"])
     for w in streams.values():
         assert set(w["legacy"]) <= by_slug.keys()
     for w in streams.values():
