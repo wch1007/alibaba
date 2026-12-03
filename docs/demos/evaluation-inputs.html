@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<script>if (window !== window.top) document.documentElement.classList.add('embedded');</script>
+<style>.embedded main>header,.embedded main>.foot{display:none}.embedded main{padding:14px 16px}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>看板评测 · 输入与澄清记录</title><style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#1f2735;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1020px;margin:auto;padding:24px 30px}header{margin-bottom:18px}h1{font-size:24px;line-height:1.4;margin:0 0 4px}h2,h4{font-size:17px;margin:0}
+p{margin:0}header p,.chart-hint,.meta,.foot{color:#59677a}.foot{font-size:13px;margin-top:20px;border-top:1px solid #e2e6ed;padding-top:10px}
+button,nav a{font:inherit;font-size:14px;font-weight:550;cursor:pointer;border:1px solid #d7deea;border-radius:5px;background:white;color:#364860;padding:6px 12px;text-decoration:none}
+button:hover,nav a:hover{background:#f4f7fd}button:focus-visible,a:focus-visible{outline:3px solid #769eff;outline-offset:2px}
+button[aria-selected=true],nav a[aria-current]{background:#eaf1ff;border-color:#aec5ff;color:#164dcb}
+nav,.traffic-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 16px}.chart-hint{font-size:14px;margin-top:2px}
+.donut-layout{display:grid;grid-template-columns:168px 1fr;align-items:center;gap:28px;padding:12px 0}
+.donut{width:160px;height:160px;border-radius:50%}.donut-center{position:absolute;inset:16px 24px 16px 16px;border-radius:50%;background:#fff;display:grid;align-content:center;justify-items:center;pointer-events:none}
+.donut-center b{font-size:26px;font-variant-numeric:tabular-nums}.donut-center span{font-size:12px;color:#59677a}
+.traffic-compare-head,.traffic-source-row{display:grid;grid-template-columns:minmax(95px,1.35fr) repeat(3,minmax(50px,1fr));align-items:center;column-gap:5px;padding:8px;border-bottom:1px solid #e8ecf3;font-size:14px;font-variant-numeric:tabular-nums}
+.traffic-compare-head,.v-head{background:#f3f6fb;color:#43516a;font-size:13px}.traffic-compare-head span:not(:first-child),.traffic-source-value{text-align:right}
+.traffic-source-name i{display:inline-block;height:8px;width:8px;border-radius:50%;margin-right:6px}.traffic-source-value.store{font-weight:650;color:#2452b9}
+.panel{border:1px solid #dce2eb;border-radius:7px;overflow:hidden}.panel h2{padding:14px 15px}.variable-table>div{padding:10px 15px;display:grid;grid-template-columns:1.3fr .72fr .58fr 1.7fr;align-items:center;gap:10px;border-top:1px solid #e7ecf3}
+.check{justify-self:start;font-size:13px;padding:1px 8px;border-radius:4px;background:#f0f2f6;color:#566070}.check.yes{color:#1a5abb;background:#edf4ff}
+.example{padding:14px 16px;border:1px solid #dce2eb;border-radius:7px;margin:12px 0}.example-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.example p{margin-top:8px}.example .meta{font-size:13px}.copy{white-space:nowrap;color:#2359bc}.toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#192c47;color:white;padding:7px 14px;border-radius:6px;visibility:hidden}.toast.visible{visibility:visible}
+@media(max-width:600px){main{padding:15px 13px}h1{font-size:21px}.donut-layout{grid-template-columns:1fr;gap:14px}.donut-layout>div:first-child{width:136px;margin:auto}.donut{width:136px;height:136px}.donut-center{inset:15px}.traffic-compare-head,.traffic-source-row{font-size:12px;grid-template-columns:minmax(73px,1.3fr) repeat(3,1fr)}.variable-table>div{grid-template-columns:1fr .8fr .7fr;font-size:14px;padding:8px}.variable-table p{grid-column:1/-1}.v-head span:last-child{display:none}.example{padding:10px}}
+</style>
+</head><body><main><header><h1>看板评测 · 输入与澄清记录</h1><p>切换评测任务和补充说明，核对门店范围、统计周期以及缺失数据的处理要求。</p></header><style>.case-card{border:1px solid #dce2eb;border-radius:7px;padding:15px}.version-switch{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.query-panes{margin:15px 0}.query-pane pre{font:inherit;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fd;border-left:3px solid #7299ed;border-radius:3px;padding:13px;margin:0}.copy-query{margin-top:6px}</style><div class="case-card"><section class="query-block" id="query-Q2" aria-label="Q2 Query">
+    <div class="version-switch" role="tablist" aria-label="Q2 Query 版本">
+      <button class="btn version-btn" type="button" role="tab" id="tab-Q2-query" aria-selected="true" aria-pressed="true" aria-controls="prompt-Q2" data-pane="prompt-Q2">原始 Query · 看板版</button>
+      <button class="btn version-btn" type="button" role="tab" id="tab-Q2-extra" aria-selected="false" aria-controls="extra-Q2" aria-pressed="false" tabindex="-1" data-pane="extra-Q2">补充说明</button><button type="button" class="toggle query-toggle" aria-expanded="true" aria-controls="query-Q2-panes">收起 Query ▴</button>
+      </div>
+    <div class="query-panes" id="query-Q2-panes">
+    <div class="query-pane" id="prompt-Q2" role="tabpanel" aria-labelledby="tab-Q2-query"><pre tabindex="0">大客户、返单与采购周期
+
+按平台实际字段展示成交买家、新老买家、国家/地区、成交额与订单汇总。
+
+只使用本次实际读取的数据；缺店、缺日或口径冲突单列说明，不填0。
+
+客户信息脱敏；不同平台买家口径不合并去重。</pre></div>
+    <div class="query-pane supplementary" id="extra-Q2" role="tabpanel" aria-labelledby="tab-Q2-extra" hidden><pre tabindex="0">适用店铺：当前选定的国际站店铺
+分析周期：按 T-2 截止的最近 7 天
+对比周期：前一个连续 7 天
+取数截止：按实际记录注明数据截止时间和查询时间</pre></div>
+    <div class="body-actions"><button class="btn copy-query" type="button">复制 Query</button></div>
+    </div>
+  </section></div><div class="toast" role="status"></div>
+<p class="foot">摘自语雀收录的看板评测报告。保留原报告的切换、收起和复制交互；任务文字为节选，已去除店铺标识、运行标识和本地路径。</p></main><script>const toast=document.querySelector('.toast');
+let toastTimer;
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('visible'), 2000);
+}
+
+
+document.querySelectorAll('.case-card').forEach(card => {
+  const toggle = card.querySelector('.query-toggle');
+  const queryBlock = card.querySelector('.query-panes');
+  toggle.addEventListener('click', () => {
+    queryBlock.hidden = !queryBlock.hidden;
+    toggle.setAttribute('aria-expanded', String(!queryBlock.hidden));
+    toggle.textContent = queryBlock.hidden ? '展开 Query ▾' : '收起 Query ▴';
+  });
+
+  const queryTabs = [...card.querySelectorAll('.version-btn')];
+  function activateQueryTab(button) {
+    queryTabs.forEach(tab => {
+      const selected = tab === button;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.setAttribute('aria-pressed', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    card.querySelectorAll('.query-pane').forEach(pane => {
+      pane.hidden = pane.id !== button.dataset.pane;
+    });
+    card.querySelector('.copy-query').textContent = button.dataset.pane.startsWith('extra-') ? '复制补充说明' : '复制 Query';
+  }
+  queryTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activateQueryTab(tab));
+    tab.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? queryTabs.length - 1 :
+        (index + (event.key === 'ArrowRight' ? 1 : -1) + queryTabs.length) % queryTabs.length;
+      queryTabs[next].focus();
+      activateQueryTab(queryTabs[next]);
+    });
+  });
+
+  card.querySelector('.copy-query').addEventListener('click', async event => {
+    const text = card.querySelector('.query-pane:not([hidden])').innerText;
+    const button = event.currentTarget;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.style.cssText = 'position:fixed;top:-9999px;left:-9999px';
+        document.body.append(field);
+        field.select();
+        const copied = document.execCommand('copy');
+        field.remove();
+        if (!copied) throw new Error('copy unavailable');
+        button.focus();
+      }
+      showToast('已复制全文');
+    } catch {
+      const pane=card.querySelector('.query-pane:not([hidden])');
+      const range=document.createRange();range.selectNodeContents(pane);
+      const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+      showToast('文本已选中，可使用系统复制。');
+    }
+  });
+
+  });</script></body></html>

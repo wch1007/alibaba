@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<script>if (window !== window.top) document.documentElement.classList.add('embedded');</script>
+<style>.embedded main>header,.embedded main>.foot{display:none}.embedded main{padding:14px 16px}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>商家任务 · 提问示例</title><style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#1f2735;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1020px;margin:auto;padding:24px 30px}header{margin-bottom:18px}h1{font-size:24px;line-height:1.4;margin:0 0 4px}h2,h4{font-size:17px;margin:0}
+p{margin:0}header p,.chart-hint,.meta,.foot{color:#59677a}.foot{font-size:13px;margin-top:20px;border-top:1px solid #e2e6ed;padding-top:10px}
+button,nav a{font:inherit;font-size:14px;font-weight:550;cursor:pointer;border:1px solid #d7deea;border-radius:5px;background:white;color:#364860;padding:6px 12px;text-decoration:none}
+button:hover,nav a:hover{background:#f4f7fd}button:focus-visible,a:focus-visible{outline:3px solid #769eff;outline-offset:2px}
+button[aria-selected=true],nav a[aria-current]{background:#eaf1ff;border-color:#aec5ff;color:#164dcb}
+nav,.traffic-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 16px}.chart-hint{font-size:14px;margin-top:2px}
+.donut-layout{display:grid;grid-template-columns:168px 1fr;align-items:center;gap:28px;padding:12px 0}
+.donut{width:160px;height:160px;border-radius:50%}.donut-center{position:absolute;inset:16px 24px 16px 16px;border-radius:50%;background:#fff;display:grid;align-content:center;justify-items:center;pointer-events:none}
+.donut-center b{font-size:26px;font-variant-numeric:tabular-nums}.donut-center span{font-size:12px;color:#59677a}
+.traffic-compare-head,.traffic-source-row{display:grid;grid-template-columns:minmax(95px,1.35fr) repeat(3,minmax(50px,1fr));align-items:center;column-gap:5px;padding:8px;border-bottom:1px solid #e8ecf3;font-size:14px;font-variant-numeric:tabular-nums}
+.traffic-compare-head,.v-head{background:#f3f6fb;color:#43516a;font-size:13px}.traffic-compare-head span:not(:first-child),.traffic-source-value{text-align:right}
+.traffic-source-name i{display:inline-block;height:8px;width:8px;border-radius:50%;margin-right:6px}.traffic-source-value.store{font-weight:650;color:#2452b9}
+.panel{border:1px solid #dce2eb;border-radius:7px;overflow:hidden}.panel h2{padding:14px 15px}.variable-table>div{padding:10px 15px;display:grid;grid-template-columns:1.3fr .72fr .58fr 1.7fr;align-items:center;gap:10px;border-top:1px solid #e7ecf3}
+.check{justify-self:start;font-size:13px;padding:1px 8px;border-radius:4px;background:#f0f2f6;color:#566070}.check.yes{color:#1a5abb;background:#edf4ff}
+.example{padding:14px 16px;border:1px solid #dce2eb;border-radius:7px;margin:12px 0}.example-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.example p{margin-top:8px}.example .meta{font-size:13px}.copy{white-space:nowrap;color:#2359bc}.toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#192c47;color:white;padding:7px 14px;border-radius:6px;visibility:hidden}.toast.visible{visibility:visible}
+@media(max-width:600px){main{padding:15px 13px}h1{font-size:21px}.donut-layout{grid-template-columns:1fr;gap:14px}.donut-layout>div:first-child{width:136px;margin:auto}.donut{width:136px;height:136px}.donut-center{inset:15px}.traffic-compare-head,.traffic-source-row{font-size:12px;grid-template-columns:minmax(73px,1.3fr) repeat(3,1fr)}.variable-table>div{grid-template-columns:1fr .8fr .7fr;font-size:14px;padding:8px}.variable-table p{grid-column:1/-1}.v-head span:last-child{display:none}.example{padding:10px}}
+</style>
+</head><body><main><header><h1>商家任务 · 提问示例</h1><p>选择一个业务场景，复制提问并补充自己的商品或店铺资料。</p></header><article class="example"><div class="example-head"><h2>品类调研</h2><button class="copy" data-copy="market-query">复制提问</button></div><p id="market-query">请结合 @选品策略.md，开展品类调研，比较做深现有产品与扩展配套品类的机会，给出优先方向和依据。</p></article><article class="example"><div class="example-head"><h2>商品诊断</h2><button class="copy" data-copy="query-product">复制提问</button></div><p id="query-product">请结合 @店铺profile.md，检查示例商品的主图、标题、属性和详情页。围绕采购规格、MOQ 和发货条件提出优化方案；缺少的事实列为待确认，先给方案供我核对。</p></article><article class="example"><div class="example-head"><h2>询盘复盘</h2><button class="copy" data-copy="query-chat">复制提问</button></div><p id="query-chat">请结合 @接待策略.md，复盘本店最近 30 天的商品咨询，归纳规格、颜色、MOQ 和交期需求，筛出值得优先跟进的买家，逐位准备回复草稿，先供我核对。</p></article><div class="toast" id="toast" role="status"></div>
+<p class="foot">摘自语雀附件《Accio For U 商家使用手册》。保留复制提问的原有交互，商品与市场等识别信息已泛化。</p></main><script>let toastTimer;
+document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
+const text=document.getElementById(button.dataset.copy).textContent;
+let copied=false;
+try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);copied=true;}}catch{}
+if(!copied){const field=document.createElement('textarea');field.value=text;field.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.append(field);field.select();try{copied=document.execCommand('copy');}catch{}finally{field.remove();}}
+if(!copied){
+  const range=document.createRange();range.selectNodeContents(document.getElementById(button.dataset.copy));
+  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+}
+const toast=document.getElementById('toast');toast.textContent=copied?'提问已复制，带上资料后即可发送。':'提问已选中，可使用系统复制。';toast.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('visible'),2600);
+}));</script></body></html>

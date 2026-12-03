@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<script>if (window !== window.top) document.documentElement.classList.add('embedded');</script>
+<style>.embedded main>header,.embedded main>.foot{display:none}.embedded main{padding:14px 16px}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>商机订阅 · 任务配置</title><style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#1f2735;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1020px;margin:auto;padding:24px 30px}header{margin-bottom:18px}h1{font-size:24px;line-height:1.4;margin:0 0 4px}h2,h4{font-size:17px;margin:0}
+p{margin:0}header p,.chart-hint,.meta,.foot{color:#59677a}.foot{font-size:13px;margin-top:20px;border-top:1px solid #e2e6ed;padding-top:10px}
+button,nav a{font:inherit;font-size:14px;font-weight:550;cursor:pointer;border:1px solid #d7deea;border-radius:5px;background:white;color:#364860;padding:6px 12px;text-decoration:none}
+button:hover,nav a:hover{background:#f4f7fd}button:focus-visible,a:focus-visible{outline:3px solid #769eff;outline-offset:2px}
+button[aria-selected=true],nav a[aria-current]{background:#eaf1ff;border-color:#aec5ff;color:#164dcb}
+nav,.traffic-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 16px}.chart-hint{font-size:14px;margin-top:2px}
+.donut-layout{display:grid;grid-template-columns:168px 1fr;align-items:center;gap:28px;padding:12px 0}
+.donut{width:160px;height:160px;border-radius:50%}.donut-center{position:absolute;inset:16px 24px 16px 16px;border-radius:50%;background:#fff;display:grid;align-content:center;justify-items:center;pointer-events:none}
+.donut-center b{font-size:26px;font-variant-numeric:tabular-nums}.donut-center span{font-size:12px;color:#59677a}
+.traffic-compare-head,.traffic-source-row{display:grid;grid-template-columns:minmax(95px,1.35fr) repeat(3,minmax(50px,1fr));align-items:center;column-gap:5px;padding:8px;border-bottom:1px solid #e8ecf3;font-size:14px;font-variant-numeric:tabular-nums}
+.traffic-compare-head,.v-head{background:#f3f6fb;color:#43516a;font-size:13px}.traffic-compare-head span:not(:first-child),.traffic-source-value{text-align:right}
+.traffic-source-name i{display:inline-block;height:8px;width:8px;border-radius:50%;margin-right:6px}.traffic-source-value.store{font-weight:650;color:#2452b9}
+.panel{border:1px solid #dce2eb;border-radius:7px;overflow:hidden}.panel h2{padding:14px 15px}.variable-table>div{padding:10px 15px;display:grid;grid-template-columns:1.3fr .72fr .58fr 1.7fr;align-items:center;gap:10px;border-top:1px solid #e7ecf3}
+.check{justify-self:start;font-size:13px;padding:1px 8px;border-radius:4px;background:#f0f2f6;color:#566070}.check.yes{color:#1a5abb;background:#edf4ff}
+.example{padding:14px 16px;border:1px solid #dce2eb;border-radius:7px;margin:12px 0}.example-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.example p{margin-top:8px}.example .meta{font-size:13px}.copy{white-space:nowrap;color:#2359bc}.toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#192c47;color:white;padding:7px 14px;border-radius:6px;visibility:hidden}.toast.visible{visibility:visible}
+@media(max-width:600px){main{padding:15px 13px}h1{font-size:21px}.donut-layout{grid-template-columns:1fr;gap:14px}.donut-layout>div:first-child{width:136px;margin:auto}.donut{width:136px;height:136px}.donut-center{inset:15px}.traffic-compare-head,.traffic-source-row{font-size:12px;grid-template-columns:minmax(73px,1.3fr) repeat(3,1fr)}.variable-table>div{grid-template-columns:1fr .8fr .7fr;font-size:14px;padding:8px}.variable-table p{grid-column:1/-1}.v-head span:last-child{display:none}.example{padding:10px}}
+</style>
+</head><body><main><header><h1>商机订阅 · 任务配置</h1><p>设置采购主题、目标市场和信息来源，查看配置如何写入任务提问。</p></header><style>
+.subscription{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(200px,.85fr);gap:22px;align-items:start}.subscription form,.query-preview{padding:15px;border:1px solid #dce2eb;border-radius:7px}.subscription fieldset{border:0;padding:0;margin:0}.subscription legend,.v4-rec-field>span:first-child,.query-preview label{font-weight:650;font-size:14px;display:block;margin-bottom:5px}.v4-rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.v4-rec-choice{display:flex;align-items:start;gap:4px;border:1px solid #dce2eb;border-radius:4px;padding:5px;font-size:13px}.v4-rec-choice:has(:checked){background:#edf3ff;border-color:#91adf4}.v4-rec-choice input{margin-top:4px}.v4-rec-choice small{display:block;color:#526176;font-size:12px}.v4-rec-field,.v4-rec-check,.subscription fieldset{display:block;margin-bottom:11px}.subscription input,.subscription select,.subscription textarea{font:inherit}.v4-rec-field input,.v4-rec-field select,.v4-rec-field textarea,.query-preview textarea{border:1px solid #c9d3e3;border-radius:4px;display:block;box-sizing:border-box;width:100%;font-size:14px;padding:6px;color:#263349;background:white}.v4-rec-check{font-size:13px}.subscription button[type=submit]{color:white;background:#2863dc;border-color:#2863dc}.subscription textarea{resize:vertical}.query-preview p{font-size:13px;color:#59677a;margin-top:7px}.query-preview textarea{line-height:1.7}.v4-rec-error{color:#a73328;font-size:13px}
+@media(max-width:670px){.subscription{grid-template-columns:1fr}.v4-rec-grid{grid-template-columns:1fr}}
+</style><div class="subscription"><form id="subscription"></form><section class="query-preview"><label for="query">任务提问草稿</label><textarea id="query" rows="7"></textarea><p>可直接修改草稿。此演示仅生成文本。</p></section></div>
+<p class="foot">来源为语雀首用 PRD 引用的 V5 原型及对应的本地实现。保留范围配置和提问生成逻辑，店铺类目采用示例值。</p></main><script>const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  }[char]));
+  const sources = {all:'国际站 + 公开采购平台', alibaba:'仅国际站 RFQ', public:'仅公开采购平台'};
+  const companySources = {public:'官网及公开网页', website:'仅企业官网'};
+  const depthLabels = {normal:'常规背调', deep:'深度背调'};
+  const screeningLabels = {broad:'按类目相关性宽筛', strict:'仅保留明确匹配的线索'};
+  const cleanText = (value,max) => typeof value === 'string' ? value.trim().slice(0,max) : '';
+  const pick = (value, choices, fallback) => typeof value === 'string' && Object.hasOwn(choices,value) ? value : fallback;
+
+  function normalize(input = {}) {
+    return {
+      id:cleanText(input.id,100),
+      name:cleanText(input.name,50),
+      scope:input.scope === 'custom' ? 'custom' : 'store',
+      demand:cleanText(input.demand,240),
+      markets:cleanText(input.markets,80),
+      source:pick(input.source,sources,'all'),
+      companySource:pick(input.companySource,companySources,'public'),
+      social:input.social !== false,
+      depth:pick(input.depth,depthLabels,'normal'),
+      scheduled:input.scheduled === true,
+      frequency:input.frequency === '每周一' ? '每周一' : '每天',
+      time:/^([01]\d|2[0-3]):[0-5]\d$/.test(input.time || '') ? input.time : '09:00',
+      screening:pick(input.screening,screeningLabels,'broad'),
+      revision:Math.max(0,Number(input.revision) || 0)
+    };
+  }
+
+  function readForm(values, previous, state, now) {
+    const fields = Object.fromEntries(['name','scope','demand','markets','source','companySource','depth','frequency','time','screening'].map(key=>[key,values.get(key)]));
+    const next = normalize({...fields,social:values.get('social') === 'on',scheduled:values.get('scheduled') === 'on',
+      id:previous?.id || `rfq-${now.getTime()}-${state.growth.opportunitySubscriptions.length+1}`,revision:(previous?.revision || 0)+1});
+    next.name ||= next.scope === 'custom' ? `${next.demand.slice(0,24)}商机搜索` : `${state.configs.opportunity.keyword}商机搜索`;
+    return next;
+  }
+
+  function searchContext(subscription, state) {
+    const topic = subscription.scope === 'custom' ? subscription.demand : state.configs.opportunity.keyword;
+    return {...subscription,topic,marketLabel:subscription.markets || '市场不限',
+      sourceLabel:sources[subscription.source],companyLabel:companySources[subscription.companySource],
+      depthLabel:depthLabels[subscription.depth],screeningLabel:screeningLabels[subscription.screening]};
+  }
+
+  function searchPrompt(record) {
+    return `按订阅「${record.name}」查找 RFQ 商机并整理买家资料。关注需求：${record.topic}（来自已保存的订阅）。\n目标市场：${record.marketLabel}。商机来源：${record.sourceLabel}${record.social?'，补充公开社媒采购线索':''}。企业资料：${record.companyLabel}。使用${record.depthLabel}，${record.screeningLabel}。`;
+  }
+
+  const select = (name,label,values,selected) => `<label class="v4-rec-field"><span>${label}</span><select name="${name}">${Object.entries(values).map(([value,text])=>`<option value="${value}" ${selected===value?'selected':''}>${escape(text)}</option>`).join('')}</select></label>`;
+  const radio = (name,value,checked,title,detail) => `<label class="v4-rec-choice"><input type="radio" name="${name}" value="${value}" ${checked?'checked':''}><span><strong>${title}</strong><small>${escape(detail)}</small></span></label>`;
+
+
+const state={configs:{opportunity:{keyword:'包装材料',markets:''}},growth:{opportunitySubscriptions:[]}};
+const keyword=state.configs.opportunity.keyword;
+const form=normalize({});
+const element=document.getElementById('subscription');
+element.innerHTML=`<fieldset><legend>商机范围</legend><div class="v4-rec-grid">
+            ${radio('scope','store',form.scope==='store','按店铺主营类目订阅',`使用「${keyword}」查找商机。`)}
+            ${radio('scope','custom',form.scope==='custom','按自定义需求订阅','填写产品或采购主题，可跨类目搜索。')}
+          </div></fieldset>
+          <div class="v4-rec-grid">
+            ${select('source','商机来源',sources,form.source)}
+            ${select('companySource','企业资料来源',companySources,form.companySource)}
+          </div>
+          <label class="v4-rec-check"><input type="checkbox" name="social" ${form.social?'checked':''}>补充公开社媒采购线索</label>
+          <fieldset><legend>买家背调范围</legend><div class="v4-rec-grid">
+            ${radio('depth','normal',form.depth==='normal','常规背调','整理官网与公开经营资料。')}
+            ${radio('depth','deep',form.depth==='deep','深度背调','补充企业动态与公开社媒经营线索。')}
+          </div></fieldset>
+          <label class="v4-rec-field v4-rec-demand"><span>关注需求</span><textarea name="demand" rows="2" maxlength="240" placeholder="例如：德国市场的轮毂轴承批量采购">${escape(form.demand)}</textarea>
+            <span class="v4-rec-error" id="v4-rec-error" role="alert" hidden></span></label>
+          <label class="v4-rec-field"><span>目标市场</span><input name="markets" maxlength="80" value="${escape(form.markets)}" placeholder="留空表示市场不限"></label>
+          <button type="submit">生成提问草稿</button>`;
+function update(){
+  const record=readForm(new FormData(element),null,state,new Date());
+  const box=element.querySelector('.v4-rec-error');
+  if(record.scope==='custom' && !record.demand){
+    box.hidden=false;box.textContent='请填写自定义需求。';element.elements.demand.focus();return;
+  }
+  box.hidden=true;
+  document.getElementById('query').value=searchPrompt(searchContext(record,state));
+}
+function generateDraft(event) {
+  event.preventDefault();
+  update();
+}
+element.querySelector('button[type="submit"]').addEventListener('click', generateDraft);
+element.addEventListener('submit', generateDraft);
+update();
+</script></body></html>

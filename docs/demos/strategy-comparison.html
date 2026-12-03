@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<script>if (window !== window.top) document.documentElement.classList.add('embedded');</script>
+<style>.embedded main>header,.embedded main>.foot{display:none}.embedded main{padding:14px 16px}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>策略消费 · 实验分组</title><style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#1f2735;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1020px;margin:auto;padding:24px 30px}header{margin-bottom:18px}h1{font-size:24px;line-height:1.4;margin:0 0 4px}h2,h4{font-size:17px;margin:0}
+p{margin:0}header p,.chart-hint,.meta,.foot{color:#59677a}.foot{font-size:13px;margin-top:20px;border-top:1px solid #e2e6ed;padding-top:10px}
+button,nav a{font:inherit;font-size:14px;font-weight:550;cursor:pointer;border:1px solid #d7deea;border-radius:5px;background:white;color:#364860;padding:6px 12px;text-decoration:none}
+button:hover,nav a:hover{background:#f4f7fd}button:focus-visible,a:focus-visible{outline:3px solid #769eff;outline-offset:2px}
+button[aria-selected=true],nav a[aria-current]{background:#eaf1ff;border-color:#aec5ff;color:#164dcb}
+nav,.traffic-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 16px}.chart-hint{font-size:14px;margin-top:2px}
+.donut-layout{display:grid;grid-template-columns:168px 1fr;align-items:center;gap:28px;padding:12px 0}
+.donut{width:160px;height:160px;border-radius:50%}.donut-center{position:absolute;inset:16px 24px 16px 16px;border-radius:50%;background:#fff;display:grid;align-content:center;justify-items:center;pointer-events:none}
+.donut-center b{font-size:26px;font-variant-numeric:tabular-nums}.donut-center span{font-size:12px;color:#59677a}
+.traffic-compare-head,.traffic-source-row{display:grid;grid-template-columns:minmax(95px,1.35fr) repeat(3,minmax(50px,1fr));align-items:center;column-gap:5px;padding:8px;border-bottom:1px solid #e8ecf3;font-size:14px;font-variant-numeric:tabular-nums}
+.traffic-compare-head,.v-head{background:#f3f6fb;color:#43516a;font-size:13px}.traffic-compare-head span:not(:first-child),.traffic-source-value{text-align:right}
+.traffic-source-name i{display:inline-block;height:8px;width:8px;border-radius:50%;margin-right:6px}.traffic-source-value.store{font-weight:650;color:#2452b9}
+.panel{border:1px solid #dce2eb;border-radius:7px;overflow:hidden}.panel h2{padding:14px 15px}.variable-table>div{padding:10px 15px;display:grid;grid-template-columns:1.3fr .72fr .58fr 1.7fr;align-items:center;gap:10px;border-top:1px solid #e7ecf3}
+.check{justify-self:start;font-size:13px;padding:1px 8px;border-radius:4px;background:#f0f2f6;color:#566070}.check.yes{color:#1a5abb;background:#edf4ff}
+.example{padding:14px 16px;border:1px solid #dce2eb;border-radius:7px;margin:12px 0}.example-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.example p{margin-top:8px}.example .meta{font-size:13px}.copy{white-space:nowrap;color:#2359bc}.toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#192c47;color:white;padding:7px 14px;border-radius:6px;visibility:hidden}.toast.visible{visibility:visible}
+@media(max-width:600px){main{padding:15px 13px}h1{font-size:21px}.donut-layout{grid-template-columns:1fr;gap:14px}.donut-layout>div:first-child{width:136px;margin:auto}.donut{width:136px;height:136px}.donut-center{inset:15px}.traffic-compare-head,.traffic-source-row{font-size:12px;grid-template-columns:minmax(73px,1.3fr) repeat(3,1fr)}.variable-table>div{grid-template-columns:1fr .8fr .7fr;font-size:14px;padding:8px}.variable-table p{grid-column:1/-1}.v-head span:last-child{display:none}.example{padding:10px}}
+</style>
+</head><body><main><header><h1>策略消费 · 实验分组</h1><p>切换选品与接待场景，查看策略引用和技能选择两项实验条件。</p></header><nav aria-label="策略类型"><a href="#overview" data-route="overview">选品策略</a><a href="#reception" data-route="reception">接待策略</a></nav><section class="panel" id="overview" aria-label="选品策略 · 三组对照"><h2>选品策略 · 三组对照</h2><div class="variable-table selection-vars"><div class="v-head"><span>分组</span><span>策略写入 Query</span><span>选择 Skill</span><span>重点回答的问题</span></div><div><b>S1 · 引用策略 Query + 选择 Skill</b><span class="check yes">是</span><span class="check yes">是</span><p>完整组合能否稳定消费策略并生成可用产物</p></div><div><b>S2 · 不引用策略 Query + 选择 Skill</b><span class="check no">否</span><span class="check yes">是</span><p>没有策略引用时，Skill 是否能自行补足店铺方法</p></div><div><b>S3 · 引用策略 Query + 不选 Skill</b><span class="check yes">是</span><span class="check no">否</span><p>仅引用策略但不选 Skill，能否正确消费策略内容</p></div></div></section><section class="panel" id="reception" aria-label="接待策略 · 两组对照"><h2>接待策略 · 两组对照</h2><div class="variable-table reception-vars"><div class="v-head"><span>分组</span><span>策略写入 Query</span><span>选择 Skill</span><span>重点回答的问题</span></div><div><b>R1 · 实验组 · 引用策略 Query</b><span class="check yes">是</span><span class="check no">否</span><p>引用接待策略后，回复是否更贴合既定方法与店铺约束</p></div><div><b>R2 · 对照组 · 不引用策略 Query</b><span class="check no">否</span><span class="check no">否</span><p>不引用策略时，通用回复与实验组有哪些明确差异</p></div></div></section>
+<p class="foot">摘自语雀附件《策略消费结果对照》。保留原型的分组表与页面切换；这里展示实验设计，未列入实验结果。</p></main><script>function showRoute(id) {
+  const selected = id === 'reception' ? 'reception' : 'overview';
+  document.querySelectorAll('.panel').forEach(panel => { panel.hidden = panel.id !== selected; });
+  document.querySelectorAll('[data-route]').forEach(link => {
+    if (link.dataset.route === selected) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  document.title = document.getElementById(selected).getAttribute('aria-label') + ' · Accio for U';
+}
+document.querySelectorAll('[data-route]').forEach(link => link.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  showRoute(link.dataset.route);
+  if (window === window.top) location.hash = link.hash;
+}));
+addEventListener('hashchange', () => showRoute(location.hash.slice(1)));
+showRoute(location.hash.slice(1));</script></body></html>

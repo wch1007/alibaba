@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<script>if (window !== window.top) document.documentElement.classList.add('embedded');</script>
+<style>.embedded main>header,.embedded main>.foot{display:none}.embedded main{padding:14px 16px}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>经营周报 · 流量来源分析</title><style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#1f2735;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1020px;margin:auto;padding:24px 30px}header{margin-bottom:18px}h1{font-size:24px;line-height:1.4;margin:0 0 4px}h2,h4{font-size:17px;margin:0}
+p{margin:0}header p,.chart-hint,.meta,.foot{color:#59677a}.foot{font-size:13px;margin-top:20px;border-top:1px solid #e2e6ed;padding-top:10px}
+button,nav a{font:inherit;font-size:14px;font-weight:550;cursor:pointer;border:1px solid #d7deea;border-radius:5px;background:white;color:#364860;padding:6px 12px;text-decoration:none}
+button:hover,nav a:hover{background:#f4f7fd}button:focus-visible,a:focus-visible{outline:3px solid #769eff;outline-offset:2px}
+button[aria-selected=true],nav a[aria-current]{background:#eaf1ff;border-color:#aec5ff;color:#164dcb}
+nav,.traffic-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 16px}.chart-hint{font-size:14px;margin-top:2px}
+.donut-layout{display:grid;grid-template-columns:168px 1fr;align-items:center;gap:28px;padding:12px 0}
+.donut{width:160px;height:160px;border-radius:50%}.donut-center{position:absolute;inset:16px 24px 16px 16px;border-radius:50%;background:#fff;display:grid;align-content:center;justify-items:center;pointer-events:none}
+.donut-center b{font-size:26px;font-variant-numeric:tabular-nums}.donut-center span{font-size:12px;color:#59677a}
+.traffic-compare-head,.traffic-source-row{display:grid;grid-template-columns:minmax(95px,1.35fr) repeat(3,minmax(50px,1fr));align-items:center;column-gap:5px;padding:8px;border-bottom:1px solid #e8ecf3;font-size:14px;font-variant-numeric:tabular-nums}
+.traffic-compare-head,.v-head{background:#f3f6fb;color:#43516a;font-size:13px}.traffic-compare-head span:not(:first-child),.traffic-source-value{text-align:right}
+.traffic-source-name i{display:inline-block;height:8px;width:8px;border-radius:50%;margin-right:6px}.traffic-source-value.store{font-weight:650;color:#2452b9}
+.panel{border:1px solid #dce2eb;border-radius:7px;overflow:hidden}.panel h2{padding:14px 15px}.variable-table>div{padding:10px 15px;display:grid;grid-template-columns:1.3fr .72fr .58fr 1.7fr;align-items:center;gap:10px;border-top:1px solid #e7ecf3}
+.check{justify-self:start;font-size:13px;padding:1px 8px;border-radius:4px;background:#f0f2f6;color:#566070}.check.yes{color:#1a5abb;background:#edf4ff}
+.example{padding:14px 16px;border:1px solid #dce2eb;border-radius:7px;margin:12px 0}.example-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.example p{margin-top:8px}.example .meta{font-size:13px}.copy{white-space:nowrap;color:#2359bc}.toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#192c47;color:white;padding:7px 14px;border-radius:6px;visibility:hidden}.toast.visible{visibility:visible}
+@media(max-width:600px){main{padding:15px 13px}h1{font-size:21px}.donut-layout{grid-template-columns:1fr;gap:14px}.donut-layout>div:first-child{width:136px;margin:auto}.donut{width:136px;height:136px}.donut-center{inset:15px}.traffic-compare-head,.traffic-source-row{font-size:12px;grid-template-columns:minmax(73px,1.3fr) repeat(3,1fr)}.variable-table>div{grid-template-columns:1fr .8fr .7fr;font-size:14px;padding:8px}.variable-table p{grid-column:1/-1}.v-head span:last-child{display:none}.example{padding:10px}}
+</style>
+</head><body><main><header><h1>经营周报 · 流量来源分析</h1><p>切换访客、询盘、TM 咨询和商机转化率，比较各渠道表现。</p></header><div class="chart-card"><h4 id="traffic-composition-title">访客来源构成</h4><div class="chart-hint" id="traffic-composition-hint">渠道归因可能重复，渠道合计不等同于店铺 UV</div>
+              <div class="traffic-tabs" id="traffic-tabs" role="tablist" aria-label="切换流量来源指标"><button class="traffic-tab active" type="button" data-traffic-key="visitors" role="tab" aria-selected="true">访客来源构成</button><button class="traffic-tab" type="button" data-traffic-key="inquiries" role="tab" aria-selected="false">店内询盘构成</button><button class="traffic-tab" type="button" data-traffic-key="tm" role="tab" aria-selected="false">店内 TM 咨询构成</button><button class="traffic-tab" type="button" data-traffic-key="rate" role="tab" aria-selected="false">商机转化率</button></div>
+              <div class="donut-layout"><div style="position:relative"><div class="donut" id="traffic-donut" role="img"></div><div class="donut-center"><b id="traffic-total">—</b><span id="traffic-center-label">渠道归因人次</span></div></div><div class="traffic-compare" id="traffic-compare"></div></div>
+            </div>
+<p class="foot">摘自语雀收录的经营周报原型。保留指标切换、图表和对标表的原始逻辑，所有数值均为演示数据。</p></main><script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const display=(v,unit)=>v==null?'—':Number(v).toLocaleString('zh-CN')+unit;
+const metricLabel=title=>esc(title);
+
+const D={"traffic": {"colors": ["#3370ff", "#27a99a", "#7c72cc", "#f3a84c"], "sources": [{"name": "自然搜索", "visitors": 80, "peerAvgVisitors": 95, "peerExcellentVisitors": 120, "inquiries": 8, "peerAvgInquiries": 9, "peerExcellentInquiries": 11, "tm": 5, "peerAvgTm": 8, "peerExcellentTm": 12, "rate": 10, "peerAvgRate": 9, "peerExcellentRate": 11}, {"name": "推荐流量", "visitors": 45, "peerAvgVisitors": 50, "peerExcellentVisitors": 70, "inquiries": 4, "peerAvgInquiries": 5, "peerExcellentInquiries": 7, "tm": 3, "peerAvgTm": 4, "peerExcellentTm": 6, "rate": 9, "peerAvgRate": 10, "peerExcellentRate": 10}, {"name": "付费推广", "visitors": 30, "peerAvgVisitors": 40, "peerExcellentVisitors": 60, "inquiries": 2, "peerAvgInquiries": 3, "peerExcellentInquiries": 5, "tm": 1, "peerAvgTm": 2, "peerExcellentTm": 4, "rate": 7, "peerAvgRate": 8, "peerExcellentRate": 9}, {"name": "直接访问", "visitors": 20, "peerAvgVisitors": 25, "peerExcellentVisitors": 30, "inquiries": 0, "peerAvgInquiries": 1, "peerExcellentInquiries": 2, "tm": 2, "peerAvgTm": 1, "peerExcellentTm": 3, "rate": 0, "peerAvgRate": 4, "peerExcellentRate": 7}]}};
+const trafficViews={
+    visitors:{title:'访客来源构成',hint:'渠道归因可能重复，渠道合计不等同于店铺 UV',store:'visitors',peer:'peerAvgVisitors',best:'peerExcellentVisitors',unit:'人',center:'渠道归因人次'},
+    inquiries:{title:'店内询盘构成',hint:'展示各来源带来的店内询盘人数，0 值来源也完整保留',store:'inquiries',peer:'peerAvgInquiries',best:'peerExcellentInquiries',unit:'人',center:'店内询盘合计'},
+    tm:{title:'店内 TM 咨询构成',hint:'展示各来源带来的店内 TM 咨询人数，0 值来源也完整保留',store:'tm',peer:'peerAvgTm',best:'peerExcellentTm',unit:'人',center:'TM 咨询合计'},
+    rate:{title:'商机转化率',tipKey:'leadConvRate',hint:'饼图用于观察渠道转化率的相对高低，不代表总体占比',store:'rate',peer:'peerAvgRate',best:'peerExcellentRate',unit:'%',center:'本店最高渠道'}
+  };
+  const renderTrafficComposition = key => {
+    const view=trafficViews[key]||trafficViews.visitors;
+    const positive=D.traffic.sources.map((source,index)=>({index,value:Number(source[view.store])})).filter(item=>Number.isFinite(item.value)&&item.value>0);
+    const weightTotal=positive.reduce((sum,item)=>sum+item.value,0);
+    let cursor=0;
+    const segments=positive.map(item=>{const start=cursor/weightTotal*100;cursor+=item.value;const end=cursor/weightTotal*100;return `${D.traffic.colors[item.index]} ${start}% ${end}%`;});
+    $('traffic-donut').style.background=weightTotal>0?`conic-gradient(${segments.join(',')})`:'#eef2f6';
+    const storeValues=D.traffic.sources.map(source=>source[view.store]).filter(value=>value!=null&&Number.isFinite(Number(value)));
+    const storeTotal=storeValues.reduce((sum,value)=>sum+Number(value),0);
+    const centerValue=key==='rate'?(storeValues.length?Math.max(...storeValues):null):storeTotal;
+    $('traffic-total').textContent=display(centerValue,view.unit);
+    $('traffic-center-label').textContent=view.center;
+    $('traffic-composition-title').innerHTML=view.tipKey?metricLabel(view.title,view.tipKey):esc(view.title);
+    $('traffic-composition-hint').textContent=view.hint;
+    $('traffic-donut').setAttribute('aria-label',`${view.title}，本店${key==='rate'?'最高值':'合计'}${display(centerValue,view.unit)}`);
+    $('traffic-compare').innerHTML=`<div class="traffic-compare-head"><span>流量来源</span><span class="store-txt">本店数据</span><span class="peer-txt">同行平均</span><span class="best-txt">同行优秀</span></div>${D.traffic.sources.map((source,index)=>`<div class="traffic-source-row"><span class="traffic-source-name"><i style="background:${D.traffic.colors[index]}"></i>${esc(source.name)}</span><span class="traffic-source-value store">${display(source[view.store],view.unit)}</span><span class="traffic-source-value peer">${display(source[view.peer],view.unit)}</span><span class="traffic-source-value best">${display(source[view.best],view.unit)}</span></div>`).join('')}`;
+    document.querySelectorAll('.traffic-tab').forEach(button=>{const active=button.dataset.trafficKey===key;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));});
+  };
+  document.querySelectorAll('.traffic-tab').forEach(button=>button.addEventListener('click',()=>renderTrafficComposition(button.dataset.trafficKey)));
+  renderTrafficComposition('visitors');</script></body></html>
