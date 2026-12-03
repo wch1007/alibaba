@@ -120,6 +120,14 @@ def probation_figure(root):
     return f'<figure class="sourcefigure"><a data-zoom href="{file}"><img src="{file}" alt="试用期成长时间线，从 7 月入职到 10 月答辩" loading="lazy"></a><figcaption>语雀《试用期述职》 · 2026 年 10 月 13 日答辩</figcaption></figure>'
 
 
+def product_approach(root):
+    items = []
+    for item in plan["approach"]:
+        url = root + "workstreams/" + item["project"] + ".html"
+        items.append(f'<li><h3><span>{e(item["layer"])}</span>{e(item["question"])}</h3><p>{e(item["answer"])}</p><a class="textlink" href="{url}">{e(item["link"])}</a></li>')
+    return '<section class="approach" aria-labelledby="product-thinking"><h2 id="product-thinking">我怎样做面向商家的 ToB AI 产品</h2><ul>'+''.join(items)+'</ul></section>'
+
+
 def phase_directory(root):
     sections = []
     for phase in phases:
@@ -129,30 +137,37 @@ def phase_directory(root):
             image = stream_assets[key]["cover"]
             group.append(f'<a class="stream-card" href="{root}workstreams/{key}.html"><img loading="lazy" alt="" src="{root}assets/{e(image)}"><div><h3>{e(stream["title"])}</h3><p>{e(stream["summary"])}</p></div></a>')
         evidence = ('<details class="phase-evidence"><summary>查看答辩中的时间线</summary>'+probation_figure(root)+'</details>') if phase["id"]=="before-october" else ""
-        sections.append(f'<section class="phase-block" id="{streams[phase["projects"][0]]["phase"]}"><header><h2>{e(phase["title"])}</h2><span>{e(phase["period"])}</span></header><p>{e(phase["intro"])}</p><div class="stream-grid">{"".join(group)}</div>{evidence}</section>')
+        sections.append(f'<section class="phase-block" id="{phase["id"]}"><header><h2>{e(phase["title"])}</h2><span>{e(phase["period"])}</span></header><div class="stream-grid">{"".join(group)}</div>{evidence}</section>')
     return "".join(sections)
 
 
 def workstream_page(w):
     key = w["slug"]
     asset = stream_assets[key]
-    entries = [("demo","产品演示"),("context","项目背景"),("milestones","项目节奏"),("decisions","产品决策"),("sources","项目资料")]
+    entries = [("context","产品切入点"),("my-work","我的工作"),("decisions","产品取舍"),("demo","产品演示"),("milestones","项目节奏"),("sources","项目资料")]
     links = "".join(f'<a class="button outline" href="../{e(url,quote=True)}">{e(title)} ↗</a>' for title,url in asset["links"])
     gallery = figure_gallery([next(f for f in figures if f["file"]==file) for file in asset["figures"]])
     screen = ""
     if asset.get("screen"):
         screen = f'<figure class="app-shot"><a href="../{e(asset["links"][0][1],quote=True)}"><img src="../assets/{asset["cover"]}" alt="{e(asset["screen"])}"></a><figcaption>{e(asset["screen"])} · 公开演示截图</figcaption></figure>'
     timeline_rows = [(m["when"],m["title"],m["summary"]) for m in w["milestones"]]
-    decision_rows = [(m["title"],m["body"]) for m in w["decisions"]]
+    work = "".join(f'<li>{e(point)}</li>' for point in w["work"])
+    choices = "".join(f'<p>{e(point)}</p>' for point in w["tradeoffs"])
+    citations = []
+    for source in w["sources"]:
+        target = private_login(source["path"])
+        citations.append(f'<a data-prd="{e(source["path"],quote=True)}" href="{target}">{e(source["title"])}</a>')
+    evidence = '<div class="decision-sources"><span>依据（私有）</span>' + "".join(citations) + '</div>'
     files = "".join(reading_link(next(m for m in materials if m["slug"]==slug),"../") for slug in asset["readings"])
     topics = "".join(doc_row("../projects/"+slug+".html","专题",by_slug[slug]["title"],"专题资料") for slug in w["legacy"] if slug!="onboarding")
     raw = private_login("项目主线/"+key+".md")
-    original_heading = ('<p class="access-note">答辩原题 · '+e(w["defense_heading"])+'</p>') if w.get("defense_heading") else ""
-    return f'''{crumb("项目目录","../projects/index.html",phase_names[key])}{pagehead(w["title"],w["summary"])}{original_heading}
-<div class="doc-layout"><article class="reading"><section id="demo"><h2>产品演示</h2><div class="actions">{links}</div>{screen}{gallery}</section>
-<section id="context"><h2>项目背景</h2><p>{e(w["background"])}</p></section>
+    return f'''{crumb("项目目录","../projects/index.html",phase_names[key])}<header class="project-lead"><h1>{e(w["title"])}</h1><p>{e(w["summary"])}</p></header>
+<div class="doc-layout"><article class="reading"><div class="decision-brief">
+<section id="context"><h2>产品切入点</h2><p>{e(w["background"])}</p></section>
+<section id="my-work"><h2>我的工作</h2><ul>{work}</ul></section>
+<section id="decisions"><h2>产品取舍</h2><div>{choices}</div></section>{evidence}</div>
+<section id="demo"><h2>产品演示</h2><div class="actions">{links}</div>{screen}{gallery}</section>
 <section id="milestones"><h2>项目节奏</h2>{timeline({"milestones":timeline_rows})}</section>
-<section id="decisions"><h2>产品决策</h2>{decisions({"decisions":decision_rows})}</section>
 <section id="sources"><h2>项目资料</h2>{files}{topics}<div class="sourcebox"><a class="textlink" data-stream-source="{key}" href="{raw}">查看本项目的语雀原文与源码（私有）</a></div></section></article>{outline(entries)}</div>'''
 
 
@@ -160,12 +175,12 @@ def home():
     quick = ''.join(f'<a href="records/{r["slug"]}.html">{icon("doc")}<strong>{e(r["title"])}</strong></a>' for r in records)
     return f'''{crumb("工作空间","index.html","知识库首页")}
 <section class="hero"><div><p class="role">阿里国际 · Accio Work</p><h1>王城昊 <span lang="en">Caelen Wang</span></h1><p class="job">AI 产品经理</p>
-<p class="intro">负责商家经营分析、个性化策略和经营工作台产品。毕业于清华大学和华盛顿大学 GIX，曾参与机器人与端侧 AI 产品设计。</p>
+<p class="intro">我在阿里国际做商家经营助手，从店铺数据和经营分析 Skill 做到商家每天使用的工作台。毕业于清华大学和华盛顿大学 GIX，曾参与机器人与端侧 AI 产品设计。</p>
 <div class="actions"><a class="button" href="#projects">浏览项目档案</a><a class="textlink" href="demos/index.html">原型演示</a><a class="textlink" href="about.html">个人背景</a></div></div>
 <figure class="portrait"><img src="assets/accio-speaking-v2.webp" alt="王城昊在阿里国际介绍 Accio Work" fetchpriority="high"><figcaption>Accio Work 产品分享</figcaption></figure></section>
+{product_approach("")}
 <!-- PRIVATE_STRIP_BEGIN --><section class="sourcebar" aria-label="个人重点档案"><h2>个人工作记录</h2><div>{quick}</div></section><!-- PRIVATE_STRIP_END -->
-<section id="projects" class="projects">{phase_directory("")}</section>
-<section class="bottomcall"><div><h2>产品文档</h2><p>查阅项目说明、验收记录和原型设计依据。</p></div><a class="button outline" href="library.html">打开文档索引</a></section>'''
+<section id="projects" class="projects">{phase_directory("")}</section>'''
 
 
 def scenario_demo(p):
@@ -193,7 +208,7 @@ def figure_gallery(items):
         buttons.append(f'<button type="button" data-figure-choice="{i}" aria-pressed="{str(i==0).lower()}">{e(f["title"])}</button>')
         panels.append(f'<div data-figure-panel="{i}" {"" if i==0 else "hidden"}>{source_figure(f)}</div>')
     controls = '<div class="figure-choices" aria-label="选择原型截图">'+''.join(buttons)+'</div>' if len(items)>1 else ""
-    return '<section class="figure-set" id="figures"><h3>原型与界面说明</h3>'+controls+''.join(panels)+'</section>'
+    return '<section class="figure-set" id="figures"><h3>语雀原型配图</h3>'+controls+''.join(panels)+'</section>'
 
 
 def prototype(d):
@@ -216,7 +231,7 @@ def demo_directory():
     for app in apps:
         url = "../"+e(app["path"],quote=True)
         full.append(f'<article class="demo-card"><a class="demo-cover" href="{url}"><img src="../assets/{app["image"]}" alt="{e(app["title"])}界面" loading="lazy"></a><div><h2>{e(app["title"])}</h2><p>{e(app["description"])}</p><a class="button outline" href="{url}">打开演示</a></div></article>')
-    return (crumb("工作空间","../index.html","原型演示")+pagehead("原型演示","从源码迁移的产品界面可直接操作。公开演示使用示例数据。")
+    return (crumb("工作空间","../index.html","原型演示")+pagehead("原型演示","店铺与经营指标使用示例数据。")
             +'<div class="demo-library">'+''.join(full)+f'</div><div class="sourcebox"><a href="{private_login("原型源码/README.md")}" data-code-directory>查看代码组全部 8 个仓库的源码清单（私有）</a></div><h2 class="library-section">语雀文档中的交互片段</h2><div class="demo-library">'+''.join(cards)+'</div>')
 
 
@@ -245,17 +260,17 @@ def project_page(p):
     slug = p["slug"]
     imgs = project_figures(slug)
     d = project_demo(slug)
-    entries = [("demo","产品演示")] + ([("figures","原型与界面说明")] if imgs else [])
-    entries += [("context","项目背景"),("milestones","项目节奏"),("decisions","设计决策"),("sources","项目资料")]
+    entries = [("context","商家场景"),("decisions","设计决策"),("demo","产品演示")]
+    entries += ([("figures","原型配图")] if imgs else []) + [("milestones","项目节奏"),("sources","项目资料")]
     files = "".join(reading_link(m,"../") for m in materials if m["project"] == slug)
     files += doc_row("../notes/"+slug+".html","笔记","阅读项目笔记","网页全文")
     login = private_login("项目索引/"+slug+".md")
-    original = f'<div class="sourcebox"><strong>项目原件</strong><p>查看语雀正文、完整原型与业务附件，需要私库访问权限。</p><a class="textlink" href="{login}">登录 GitHub 查看项目原件</a></div>'
+    original = f'<div class="sourcebox"><a class="textlink" href="{login}">语雀全文与业务附件（私有）</a></div>'
     return f'''{crumb("项目目录","../projects/index.html",p["group"])}
 <div class="casehead"><div class="headmeta"><span>{e(p["group"])}</span><span>{e(p["period"])}</span></div><h1>{e(p["title"])}</h1><p>{e(p["summary"])}</p></div>
-<div class="doc-layout"><div class="reading"><section id="demo"><h2>产品演示</h2>{prototype(d)}{figure_gallery(imgs)}{scenario_demo(p)}</section>
-<section id="context"><h2>项目背景</h2><p>{e(p["background"])}</p></section>
-<section id="milestones"><h2>项目节奏</h2>{timeline(p)}</section><section id="decisions"><h2>设计决策</h2>{decisions(p)}</section>
+<div class="doc-layout"><div class="reading"><section id="context"><h2>商家场景</h2><p>{e(p["background"])}</p></section>
+<section id="decisions"><h2>设计决策</h2>{decisions(p)}</section><section id="demo"><h2>产品演示</h2>{prototype(d)}{figure_gallery(imgs)}{scenario_demo(p)}</section>
+<section id="milestones"><h2>项目节奏</h2>{timeline(p)}</section>
 <section id="sources"><h2>项目资料</h2>{files}<h3>参考文档</h3>{source_list(p)}<!-- PRIVATE_SOURCE_BEGIN -->{original}<!-- PRIVATE_SOURCE_END --><!-- LOCAL_PROJECT --></section></div>{outline(entries)}</div>'''
 
 
@@ -268,13 +283,14 @@ def note_page(p):
 
 
 def record_page(r):
+    record_heading = {"okr":"目标与产品动作","performance":"绩效衡量维度","probation":"试用期工作重点"}[r["slug"]]
     originals = "".join(f'<a class="materialrow" data-record-original="{key}" href="{private_login("records/"+key+".md")}"><span class="type">原文</span><strong>{e(title)}</strong><small>登录 GitHub 阅读</small></a>' for key,title in r["sources"])
     related = stream_links(phases[0]["projects"] if r["slug"]=="probation" else (
         phases[1]["projects"] if r["slug"]=="okr" else list(streams)), "../")
     return f'''{crumb("个人工作记录","index.html",r["title"])}{pagehead(r["title"],r["summary"])}
-<div class="doc-layout"><article class="article"><section id="overview"><h2>记录说明</h2>{''.join('<p>'+e(t)+'</p>' for t in r["paragraphs"])}</section>
-<section id="originals"><h2>语雀原文归档</h2>{probation_figure("../") if r["slug"]=="probation" else ""}<p class="access-note">使用有私库访问权限的 GitHub 账号登录后，将返回所选文档。</p>{originals}</section>
-<section id="related"><h2>相关项目</h2>{related}</section></article>{outline([("overview","记录说明"),("originals","语雀原文归档"),("related","相关项目")])}</div>'''
+<div class="doc-layout"><article class="article"><section id="overview"><h2>{e(record_heading)}</h2>{''.join('<p>'+e(t)+'</p>' for t in r["paragraphs"])}</section>
+<section id="originals"><h2>语雀原文归档</h2>{probation_figure("../") if r["slug"]=="probation" else ""}{originals}</section>
+<section id="related"><h2>相关项目</h2>{related}</section></article>{outline([("overview",record_heading),("originals","语雀原文归档"),("related","相关项目")])}</div>'''
 
 
 def library():
@@ -294,7 +310,7 @@ def library():
         add("专题资料",owners+" "+p["summary"],doc_row("projects/"+p["slug"]+".html","专题",p["title"],"专题资料"))
     for r in records:
         add("个人记录",r["summary"],doc_row("records/"+r["slug"]+".html","档案",r["title"],"个人工作记录"))
-    return f'''{crumb("工作空间","index.html","文档索引")}{pagehead("文档索引","按项目或关键词查找需求说明、设计决策、验收记录和个人工作文档。")}
+    return f'''{crumb("工作空间","index.html","文档索引")}{pagehead("文档索引")}
 <section data-collection class="library"><label class="searchlabel">{icon("search")}<input id="library-search" type="search" aria-label="搜索文档" placeholder="搜索标题、项目或正文关键词" data-searchbox></label>
 {filters([p["title"] for p in phases]+["专题资料","个人记录"])}<div class="list-head"><span>类型</span><span>文档名称</span><span>时间 / 分类</span></div><div class="readinglist">{''.join(entries)}</div>
 <p data-empty hidden>没有匹配的文档，请调整关键词或筛选条件。</p></section>'''
@@ -329,6 +345,11 @@ def validate_content():
     assert len(ids) == len(set(ids)) == len(streams) and set(ids) == set(stream_assets) == set(streams)
     for w in streams.values():
         assert set(w["legacy"]) <= by_slug.keys()
+    for w in streams.values():
+        assert w["work"] and w["tradeoffs"] and w["sources"]
+        for source in w["sources"]:
+            assert re.fullmatch(r"(?:requirements|records)/[a-z0-9-]+\.md",source["path"])
+    assert all(item["project"] in streams for item in plan["approach"])
     assert len(cases)==len(by_slug)
     assert len({m["slug"] for m in materials})==len(materials)
     for m in materials+figures+demos:
@@ -351,7 +372,7 @@ def build():
     write("about.html",shell("个人背景",about(),active="about"))
     write("library.html",shell("文档索引",library(),active="materials"))
     write("demos/index.html",shell("原型演示",demo_directory(),"../","demos"))
-    write("projects/index.html",shell("项目目录",crumb("工作空间","../index.html","项目目录")+pagehead("项目目录")+phase_directory("../"),"../","projects"))
+    write("projects/index.html",shell("项目目录",crumb("工作空间","../index.html","项目目录")+pagehead("项目目录")+product_approach("../")+phase_directory("../"),"../","projects"))
     for key,w in streams.items():
         write("workstreams/"+key+".html",shell(w["title"],workstream_page(w),"../","projects",w["summary"],key))
     for r in records:

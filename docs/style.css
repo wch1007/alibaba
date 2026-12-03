@@ -266,3 +266,25 @@ h3 { font-size: 1.04rem }
 .app-shot { margin:12px 0 20px; border:1px solid var(--line); border-radius:6px; overflow:hidden }
 .app-shot img { display:block; width:100%; max-height:350px; object-fit:contain; background:#f6f8fa }
 .app-shot figcaption { border-top:1px solid var(--line); padding:6px 12px; font-size:.81rem; color:var(--dim) }
+
+.approach { margin: 21px 0 24px; }
+.approach h2 { font-size:1.27rem; margin:0 0 12px; }
+.approach ul { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; padding:0; border-block:1px solid var(--line); }
+.approach li { min-width:0; padding:15px 15px 13px; border-left:1px solid var(--line); }
+.approach li:first-child { border-left:0; padding-left:0; }
+.approach h3 { font-size:.98rem; line-height:1.5; }
+.approach h3 span { display:block; font-weight:650; font-size:.82rem; margin-bottom:4px; color:var(--blue-dark); }
+.approach li p { font-size:.87rem; line-height:1.65; color:#344358; margin:6px 0; }
+.approach .textlink { font-size:.8rem; }
+.phase-block .stream-grid { margin-top:12px; }
+.project-lead { padding:6px 0 16px; max-width:68em; }
+.project-lead p { color:#233c60; font-weight:550; font-size:1.08rem; line-height:1.65; margin-top:8px; max-width:53em; }
+.decision-brief { border-top:2px solid #6895e1; margin:0 0 26px; }
+.decision-brief>section { display:grid; grid-template-columns:5.5rem minmax(0,1fr); gap:12px; padding:13px 0; border-bottom:1px solid var(--line); }
+.reading .decision-brief h2 { margin:0; color:var(--blue-dark); font-size:.94rem; line-height:1.72; }
+.reading .decision-brief p,.reading .decision-brief ul { margin:0; line-height:1.72; color:#293a50; font-size:.96rem; }
+.decision-brief li+li,.decision-brief p+p { margin-top:4px; }
+.decision-sources { display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 14px; padding-top:9px; font-size:.81rem; color:var(--dim); }
+.decision-sources a { color:var(--blue-dark); text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:1100px) { .approach ul { grid-template-columns:1fr 1fr; } .approach li:nth-child(odd) { border-left:0; padding-left:0; } .approach li:nth-child(n+3) { border-top:1px solid var(--line); } }
+@media(max-width:520px) { .approach li { padding:10px 8px; } .approach h3,.approach li p { font-size:.85rem; } .project-lead p { font-size:.99rem; } .decision-brief>section { grid-template-columns:1fr; gap:4px; padding:10px 0; } }
