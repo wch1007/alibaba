@@ -111,7 +111,7 @@ def validate_content():
 
 if __name__=="__main__":
     validate_content()
-    shortcuts = '<!-- PRIVATE_STRIP_BEGIN --><section class="sourcebar" aria-label="个人重点档案"><div><strong>个人工作记录</strong><small>私有语雀归档</small></div><div>'+''.join(f'<a href="{private_repo}重点档案/{slug}.md">{name}</a>' for slug,name in [("okr","我的 OKR"),("performance","个人绩效"),("probation","试用期汇报")])+'</div></section><!-- PRIVATE_STRIP_END -->'
+    shortcuts = '<!-- PRIVATE_STRIP_BEGIN --><section class="sourcebar" aria-label="个人重点档案"><div><strong>个人工作记录</strong><small>私有语雀归档</small></div><div>'+''.join(f'<a href="{private_repo}重点档案/README.md#{anchor}">{name}</a>' for anchor,name in [("我的-okr","我的 OKR"),("我的绩效","个人绩效"),("试用期汇报","试用期汇报")])+'</div></section><!-- PRIVATE_STRIP_END -->'
     write("index.html",shell("王城昊的产品档案",home().replace('<section id="projects"',shortcuts+'<section id="projects"')))
     personal = '<section class="bottomcall"><div><p class="overline">PERSONAL RECORDS</p><h2>个人目标与阶段回顾</h2><p>个人 OKR、绩效记录和试用期述职来自语雀原文，收录于有访问权限的工作档案。</p></div><a class="button outline" href="https://github.com/wch1007/alibaba-work-archive">访问私有工作档案</a></section>'
     write("about.html",shell("关于王城昊",about()+personal,active="about"))
