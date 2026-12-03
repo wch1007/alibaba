@@ -14,6 +14,7 @@ by_slug = {p["slug"]: p for p in cases}
 materials = load("materials.json") + load("posters.json")
 groups = ["经营产品", "产品基础", "调研与实践"]
 e = escape
+private_repo = "https://github.com/wch1007/alibaba-work-archive/blob/main/"
 
 def write(path, data):
     dest = OUT / path
@@ -110,12 +111,16 @@ def validate_content():
 
 if __name__=="__main__":
     validate_content()
-    write("index.html",shell("王城昊的产品档案",home()))
+    shortcuts = '<!-- PRIVATE_STRIP_BEGIN --><section class="sourcebar" aria-label="个人重点档案"><div><strong>个人工作记录</strong><small>私有语雀归档</small></div><div>'+''.join(f'<a href="{private_repo}重点档案/{slug}.md">{name}</a>' for slug,name in [("okr","我的 OKR"),("performance","个人绩效"),("probation","试用期汇报")])+'</div></section><!-- PRIVATE_STRIP_END -->'
+    write("index.html",shell("王城昊的产品档案",home().replace('<section id="projects"',shortcuts+'<section id="projects"')))
     personal = '<section class="bottomcall"><div><p class="overline">PERSONAL RECORDS</p><h2>个人目标与阶段回顾</h2><p>个人 OKR、绩效记录和试用期述职来自语雀原文，收录于有访问权限的工作档案。</p></div><a class="button outline" href="https://github.com/wch1007/alibaba-work-archive">访问私有工作档案</a></section>'
     write("about.html",shell("关于王城昊",about()+personal,active="about"))
     write("library.html",shell("资料索引",library(),active="materials"))
     for p in cases:
-        write("projects/"+p["slug"]+".html",shell(p["title"],project_page(p),"../","projects",p["summary"]))
+        local_marker="<!-- LOCAL_PROJECT -->"
+        project_sources=f'<p class="privateaccess"><a class="textlink" href="{private_repo}项目索引/{p["slug"]}.md">查看项目原始资料（私有仓库）</a></p>'
+        page=project_page(p).replace(local_marker,'<!-- PRIVATE_SOURCE_BEGIN -->'+project_sources+'<!-- PRIVATE_SOURCE_END -->'+local_marker)
+        write("projects/"+p["slug"]+".html",shell(p["title"],page,"../","projects",p["summary"]))
         blocks=[f'# {p["title"]}',p["summary"],"## 项目背景",p["background"],"## 项目节奏"]+[f'- **{a} · {b}**　{c}' for a,b,c in p["milestones"]]+["## 设计取舍"]+[f'### {a}\n\n{b}' for a,b in p["decisions"]]+["## 整理依据"]+["- "+r for r in p["references"]]
         write("notes/"+p["slug"]+".md","\n\n".join(blocks)+"\n")
     for m in materials:
