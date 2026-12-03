@@ -1,0 +1,131 @@
+{
+  "skill-governance": {
+    "links": [
+      [
+        "经营周报 · 流量来源分析",
+        "demos/traffic-channels.html"
+      ]
+    ],
+    "figures": [
+      "yuque-store-funnel.webp",
+      "yuque-inquiry-definition.webp"
+    ],
+    "readings": [
+      "anchor-a-seven-day-window",
+      "approve-a-draft-action"
+    ],
+    "cover": "yuque-store-funnel.webp"
+  },
+  "quality-workflows": {
+    "links": [
+      [
+        "MCP 工具地图",
+        "apps/mcp-list/index.html"
+      ],
+      [
+        "查看版本质量趋势",
+        "apps/quality-trends/index.html"
+      ],
+      [
+        "评测输入与澄清记录",
+        "demos/evaluation-inputs.html"
+      ]
+    ],
+    "figures": [
+      "yuque-quality-controls.webp",
+      "yuque-mcp-filters.webp"
+    ],
+    "readings": [
+      "verify-the-deliverable",
+      "snapshot-or-running-total"
+    ],
+    "cover": "yuque-mcp-filters.webp"
+  },
+  "accio-foundation": {
+    "links": [
+      [
+        "策略消费 · 实验分组",
+        "demos/strategy-comparison.html"
+      ]
+    ],
+    "figures": [
+      "yuque-strategy-preferences.webp",
+      "yuque-strategy-save.webp"
+    ],
+    "readings": [
+      "strategy-poster",
+      "replay-a-shop-switch"
+    ],
+    "cover": "yuque-strategy-preferences.webp"
+  },
+  "custom-package": {
+    "links": [
+      [
+        "打开预跑定制包",
+        "apps/accio-for-u/custom.html"
+      ]
+    ],
+    "figures": [
+      "yuque-strategy-save.webp",
+      "yuque-strategy-next.webp"
+    ],
+    "readings": [
+      "strategy-poster",
+      "check-before-quoting"
+    ],
+    "cover": "app-custom.webp",
+    "screen": "在预跑定制包中核对任务与店铺资料"
+  },
+  "ai-dashboard": {
+    "links": [
+      [
+        "打开已绑定店铺的 8.0 看板",
+        "apps/a4u-dashboard/index.html?beta=8.0&bound=1"
+      ]
+    ],
+    "figures": [
+      "yuque-dashboard-trend.webp",
+      "yuque-dashboard-categories.webp",
+      "yuque-dashboard-custom.webp"
+    ],
+    "readings": [
+      "review-dashboard-changes",
+      "show-the-ad-empty-state"
+    ],
+    "cover": "app-dashboard.webp",
+    "screen": "看板 8.0 的店铺全景与指标追问"
+  },
+  "proactive-recommendations": {
+    "links": [
+      [
+        "体验主动动态推荐 V4",
+        "apps/accio-for-u/plg-v5.html?src=alibaba&mode=daily&version=4"
+      ]
+    ],
+    "figures": [
+      "yuque-recommendation-draft.webp"
+    ],
+    "readings": [
+      "editable-first-prompt",
+      "action-from-daily-signals"
+    ],
+    "cover": "app-recommend.webp",
+    "screen": "生意助手中的每日推荐 V4"
+  },
+  "new-user-tasks": {
+    "links": [
+      [
+        "体验新手任务 V6",
+        "apps/accio-for-u/plg-v6.html?src=alibaba"
+      ]
+    ],
+    "figures": [
+      "yuque-onboarding-consent.webp"
+    ],
+    "readings": [
+      "resume-after-store-authorization"
+    ],
+    "cover": "app-onboarding.webp",
+    "screen": "新手任务 V6 的首用入口"
+  }
+}

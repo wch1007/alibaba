@@ -1,20 +1,13 @@
 # 王城昊的产品工作档案
 
-从作者的个人背景进入 11 个产品项目，浏览场景 Demo、项目节奏、设计决策、真实原型配图和独立阅读稿。
+[浏览网站](https://wch1007.github.io/alibaba/) · [按阶段查看项目](https://wch1007.github.io/alibaba/projects/) · [操作产品 Demo](https://wch1007.github.io/alibaba/demos/)
 
-[打开作品网站](https://wch1007.github.io/alibaba/)
+试用期按答辩中的三项工作组织。2026 年 10 月起分为预跑定制包、AI经营看板、主动动态推荐和新手 onboarding 任务。每个项目关联演示、语雀配图、里程碑和具体资料。个人 OKR、绩效材料和试用期汇报从首页进入。
 
-## 本地浏览
+## 维护
 
-直接用浏览器打开 `docs/index.html`。项目筛选、资料搜索、Demo 切换和 Markdown 下载均可离线使用。
-
-## 编辑与构建
-
-- `content/cases.json` 和 `content/fieldwork.json` 保存各项目叙述、里程碑与交互分支。
-- `content/materials.json` 和 `content/posters.json` 保存文稿摘述、来源与配图信息。
-- `content/records.json` 保存三类个人记录的公开导读和私库全文入口。GitHub 登录成功后会返回所选文档。
-- `content/figures.json` 按项目关联语雀界面节选、图注和相关文章。`content/demos.json` 记录可独立打开的交互原型及演示数据说明。
-- `docs/assets/` 保存作品站实际使用的素材。作者照片和早期产品设计图来自[王城昊个人作品集](https://wch1007.github.io/chenghaowang-web/)。
-- 在仓库根目录运行 `python3 build.py` 重新生成页面并检查文档链接、图片和页内锚点。可以单独运行 `python3 check_links.py` 复核链接。GitHub Pages 使用 `main` 分支的 `/docs` 目录。
-
-在[原型演示目录](https://wch1007.github.io/alibaba/demos/)可以操作语雀原型节选。项目页的“查看来源”通往相应的私有素材索引。
+- `content/workstreams.json` 管理阶段、项目、背景和里程碑。`content/workstream-materials.json` 关联具体 Demo、图片和阅读材料。
+- `content/prototypes.json` 和 `docs/apps/` 保存从项目代码迁移的公开演示入口和运行文件。演示使用示例数据。企业代码组的源码提交和来源记录存放在私有工作档案。
+- `content/cases.json`、`fieldwork.json`、`materials.json`、`posters.json`、`figures.json`、`demos.json` 和 `records.json` 提供专题资料、原型片段与个人档案导读。
+- 在仓库根目录运行 `python3 build.py` 生成站点并校验站内链接，运行 `python3 -m http.server --directory docs` 在本地浏览。
+- GitHub Pages 从 `main` 分支的 `/docs` 发布。历史专题页继续使用原有 URL。

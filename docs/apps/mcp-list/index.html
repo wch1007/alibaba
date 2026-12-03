@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; frame-src 'self'; form-action 'none'; base-uri 'self'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AW x 国际站 MCP目录">
+  <title>AW x 国际站 MCP目录</title>
+  <link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="data:,"></head>
+<body>
+  <a class="skip-link" href="#catalog-table">跳到 MCP 表格</a>
+  <header class="page-header">
+    <div class="page-header__inner">
+      <div>
+        <h1>AW x 国际站 MCP目录</h1>
+        <div class="header-intro">
+          <p>公开演示 · 使用虚构的 MCP、Skill 和契约数据</p>
+          <button id="quick-start-open" type="button" aria-haspopup="dialog">快速上手</button>
+        </div>
+      </div>
+      <dl class="header-meta">
+        <div><dt>目录</dt><dd id="total-count">—</dd></div>
+        <div><dt>Skill</dt><dd id="skill-count">—</dd></div>
+        <div><dt>服务</dt><dd id="service-count">—</dd></div>
+        <div><dt>资料日期</dt><dd id="as-of">—</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="dashboard-shell">
+    <section class="toolbar" aria-label="目录筛选">
+      <label class="search-control">
+        <span id="search-label">搜索数据需求、字段、MCP 或 CLI</span>
+        <input id="search" type="search" placeholder="例如：询盘趋势、访客国家、商品曝光、T+2">
+      </label>
+      <label id="scope-control">
+        <span>范围</span>
+        <select id="scope-select">
+          <option value="cgs" selected>CGS-商家接口</option>
+          <option value="production">CGS-当前店经接口</option>
+          <option value="ggs">GGS-商家接口</option>
+          <option value="sourcing">Sourcing-买家接口</option>
+          <option value="international">国际站 MCP 全集</option>
+          <option value="all">全部</option>
+        </select>
+      </label>
+      <label>
+        <span id="classification-label">能力类型</span>
+        <select id="classification-select"></select>
+      </label>
+      <label>
+        <span id="category-label">数据域</span>
+        <select id="category-select"></select>
+      </label>
+      <label id="service-control">
+        <span>服务</span>
+        <select id="service-select"></select>
+      </label>
+      <button id="reset" type="button">恢复默认</button>
+    </section>
+
+    <section class="table-panel" aria-labelledby="catalog-title">
+      <div class="table-panel__head">
+        <div>
+          <div class="table-title-row">
+            <h2 id="catalog-title">能力索引</h2>
+            <div class="map-switch" role="group" aria-label="能力索引视角">
+              <button type="button" class="is-active" data-map-view="mcp" aria-pressed="true">MCP 地图</button>
+              <button type="button" data-map-view="skill" aria-pressed="false">Skill 地图</button>
+            </div>
+            <label class="contract-detail-toggle" id="contract-detail-control">
+              <input id="contract-detail-toggle" type="checkbox">
+              <span>显示详情</span>
+            </label>
+          </div>
+          <p id="catalog-subtitle">默认展示 CGS 商家接口；可按读取、写入或待判定筛选。</p>
+        </div>
+        <strong id="result-count" aria-live="polite"></strong>
+      </div>
+      <div class="catalog-table-wrap" id="mcp-map-wrap">
+        <table class="catalog-table" id="catalog-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>MCP</th>
+              <th>数据域</th>
+              <th>使用场景及简介</th>
+              <th>服务与调用路径</th>
+              <th>Skill 调用</th>
+              <th>查询条件 / 入参</th>
+              <th>主要返回</th>
+              <th>时间口径</th>
+              <th class="detail-only">Scene Code</th>
+              <th class="detail-only">Ability Code</th>
+              <th class="detail-only">计费（i豆）</th>
+              <th class="detail-only">成本</th>
+              <th>工程负责人</th>
+              <th>产品负责人</th>
+            </tr>
+          </thead>
+          <tbody id="catalog-rows"></tbody>
+        </table>
+        <div class="empty-state" id="mcp-empty" hidden>没有匹配的 MCP，请调整关键词或筛选条件。</div>
+      </div>
+      <div class="catalog-table-wrap" id="skill-map-wrap" hidden>
+        <table class="catalog-table skill-catalog-table" id="skill-catalog-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Skill</th>
+              <th>使用场景</th>
+              <th>调用 MCP</th>
+              <th>MCP 数</th>
+              <th>Skill 归属</th>
+              <th>业务域</th>
+            </tr>
+          </thead>
+          <tbody id="skill-rows"></tbody>
+        </table>
+        <div class="empty-state" id="skill-empty" hidden>没有匹配的 Skill，请调整关键词或筛选条件。</div>
+      </div>
+    </section>
+
+    <section class="name-export" aria-labelledby="name-export-title">
+      <div class="name-export__head">
+        <div>
+          <h2 id="name-export-title">当前筛选 MCP 名单</h2>
+          <p id="name-export-help">随筛选同步更新；名称以顿号分隔，可直接粘贴使用。</p>
+        </div>
+        <div class="name-export__actions">
+          <span id="name-export-count"></span>
+          <button id="copy-mcp-names" type="button" aria-live="polite">复制全部</button>
+        </div>
+      </div>
+      <textarea id="filtered-mcp-names" readonly spellcheck="false" wrap="soft" aria-label="当前筛选 MCP 名单" aria-describedby="name-export-help"></textarea>
+    </section>
+
+    <footer class="page-footer"><span>公开演示 · 接口、契约、服务与调用关系均为虚构样例。</span></footer>
+  </main>
+
+  <dialog id="quick-start-dialog" class="quick-start-dialog" aria-labelledby="quick-start-title">
+    <div class="quick-start-shell">
+      <div class="quick-start-topbar">
+        <div>
+          <span>使用说明</span>
+          <h2 id="quick-start-title">快速上手</h2>
+        </div>
+        <button type="button" id="quick-start-close" aria-label="关闭快速上手">×</button>
+      </div>
+      <div class="quick-start-content">
+        <p class="quick-start-lead">从业务问题出发：先选 MCP 或 Skill 视角，再缩小业务范围，最后确认调用契约。</p>
+
+        <section>
+          <h3><b>1</b> 先选地图</h3>
+          <dl class="scope-guide">
+            <div>
+              <dt>MCP 地图</dt>
+              <dd>从数据能力出发，查看每个 MCP 能解决什么问题、由哪些 Skill 调用，以及完整出入参。</dd>
+            </div>
+            <div>
+              <dt>Skill 地图</dt>
+              <dd>从业务任务出发，查看现有 Skill 的使用场景和直接引用的 MCP 组合。</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section>
+          <h3><b>2</b> 再选范围</h3>
+          <dl class="scope-guide">
+            <div>
+              <dt>CGS-当前店经接口</dt>
+              <dd>店铺经营分析 Skill 目前直接声明并启用的接口，处理店经需求时优先从这里选择。</dd>
+            </div>
+            <div>
+              <dt>CGS-商家接口</dt>
+              <dd>基于网关整理的 CGS 全部 MCP 目录。</dd>
+            </div>
+            <div>
+              <dt>GGS-商家接口</dt>
+              <dd>基于网关整理的 GGS 全部 MCP 目录。</dd>
+            </div>
+            <div>
+              <dt>Sourcing-买家接口</dt>
+              <dd>基于网关整理的 Sourcing 买家侧 MCP 目录。</dd>
+            </div>
+            <div>
+              <dt>国际站 MCP 全集</dt>
+              <dd>基于网关整理的当前 CGS + GGS + Sourcing MCP 合集。</dd>
+            </div>
+            <div>
+              <dt>全部</dt>
+              <dd>包括所有实测存在的 MCP 总体合集，可能含有国际站 MCP 之外的内容。</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section>
+          <h3><b>3</b> 快速定位</h3>
+          <p>MCP 地图可按接口范围、能力类型、数据域和服务筛选；Skill 地图使用独立口径，只按 Skill 归属（CGS / GGS / Sourcing）和业务域筛选，不继承 MCP 接口范围。</p>
+          <dl class="scope-guide">
+            <div><dt>读取</dt><dd>查询、检索、分析、诊断、预测或状态拉取，不改变业务对象。</dd></div>
+            <div><dt>写入</dt><dd>创建、编辑、删除、发布、发送，或发起生成、优化、迁移等执行任务。</dd></div>
+            <div><dt>待判定</dt><dd>现有名称与文档不足以确认是否会产生业务副作用。</dd></div>
+          </dl>
+        </section>
+
+        <section>
+          <h3><b>4</b> 接入前确认</h3>
+          <p>先看“使用场景及简介”确认能力与边界，再核对入参、主要返回和时间口径。勾选“显示详情”可展开字段含义、Scene / Ability Code、i豆计费和成本；点击 MCP 行可查看完整契约并下载 Skill Reference。未提供的成本不代表零成本。</p>
+          <p class="quick-start-note">目录用于能力定位。正式接入前，请以当前 workctl Schema、权限要求和真实返回为准。</p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="detail-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-topbar">
+        <div>
+          <span id="dialog-category"></span>
+          <h2 id="dialog-title"></h2>
+        </div>
+        <button type="button" id="dialog-close" aria-label="关闭详情">×</button>
+      </div>
+      <div class="detail-summary" id="detail-summary"></div>
+      <article class="detail-article" id="detail-article"></article>
+      <div class="dialog-footer">
+        <small id="dialog-source"></small>
+        <span class="dialog-actions">
+          <a id="download-reference" href="#" download>下载 Skill Reference ↓</a>
+          <a id="detail-page-link" href="#">独立页面 ↗</a>
+        </span>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="catalog-data">{"records": [{"name": "sample_visits", "title": "访客趋势", "purpose": "访客趋势", "category": "流量分析", "capabilityType": "读取", "capabilityTypeNote": "公开样例", "businessDomain": "流量分析", "toolkitService": "sample_metrics", "toolkit": "CGS", "catalogScopes": ["cgs", "international"], "scope": "production", "combinedUsage": {"lead": "访客趋势", "detail": "用虚构样例演示查询与契约说明。"}, "cli": "—", "cliStatus": "演示数据", "inputFields": [{"path": "sample_period", "type": "string", "description": "公开示例周期"}], "outputFields": [{"path": "sample_value", "type": "number", "description": "公开示例数值"}], "contractAvailable": true, "wrapper": "object", "timeFacts": [{"label": "统计范围", "value": "示例周期"}], "commercial": {"billingYidou": null}, "engineeringOwner": "演示团队", "productOwner": "演示团队", "callingSkills": [{"name": "sample_weekly_review", "usageScenario": "访客趋势"}], "warnings": [], "sourceNote": "虚构样例", "verificationNote": "演示版", "referencePath": "references/sample_visits.md", "detailPath": "tools/sample_visits.html", "detailHtml": "<h1>访客趋势</h1><p>虚构数据契约，用来演示目录中能力、业务场景与调用方的关系。</p><h2>查询条件</h2><p><code>sample_period</code> 指定示例周期。</p><h2>返回内容</h2><p><code>sample_value</code> 返回示例数值。</p>"}, {"name": "sample_inquiries", "title": "询盘分布", "purpose": "询盘分布", "category": "客户分析", "capabilityType": "读取", "capabilityTypeNote": "公开样例", "businessDomain": "客户分析", "toolkitService": "sample_metrics", "toolkit": "CGS", "catalogScopes": ["cgs", "international"], "scope": "cgs", "combinedUsage": {"lead": "询盘分布", "detail": "用虚构样例演示查询与契约说明。"}, "cli": "—", "cliStatus": "演示数据", "inputFields": [{"path": "sample_period", "type": "string", "description": "公开示例周期"}], "outputFields": [{"path": "sample_value", "type": "number", "description": "公开示例数值"}], "contractAvailable": true, "wrapper": "object", "timeFacts": [{"label": "统计范围", "value": "示例周期"}], "commercial": {"billingYidou": null}, "engineeringOwner": "演示团队", "productOwner": "演示团队", "callingSkills": [{"name": "sample_weekly_review", "usageScenario": "询盘分布"}], "warnings": [], "sourceNote": "虚构样例", "verificationNote": "演示版", "referencePath": "references/sample_inquiries.md", "detailPath": "tools/sample_inquiries.html", "detailHtml": "<h1>询盘分布</h1><p>虚构数据契约，用来演示目录中能力、业务场景与调用方的关系。</p><h2>查询条件</h2><p><code>sample_period</code> 指定示例周期。</p><h2>返回内容</h2><p><code>sample_value</code> 返回示例数值。</p>"}, {"name": "sample_draft", "title": "保存商品草稿", "purpose": "保存商品草稿", "category": "商品管理", "capabilityType": "写入", "capabilityTypeNote": "公开样例", "businessDomain": "商品管理", "toolkitService": "sample_catalog", "toolkit": "GGS", "catalogScopes": ["ggs", "international"], "scope": "ggs", "combinedUsage": {"lead": "保存商品草稿", "detail": "用虚构样例演示查询与契约说明。"}, "cli": "—", "cliStatus": "演示数据", "inputFields": [{"path": "sample_period", "type": "string", "description": "公开示例周期"}], "outputFields": [{"path": "sample_value", "type": "number", "description": "公开示例数值"}], "contractAvailable": true, "wrapper": "object", "timeFacts": [{"label": "统计范围", "value": "示例周期"}], "commercial": {"billingYidou": null}, "engineeringOwner": "演示团队", "productOwner": "演示团队", "callingSkills": [{"name": "sample_publish_draft", "usageScenario": "保存商品草稿"}], "warnings": [], "sourceNote": "虚构样例", "verificationNote": "演示版", "referencePath": "references/sample_draft.md", "detailPath": "tools/sample_draft.html", "detailHtml": "<h1>保存商品草稿</h1><p>虚构数据契约，用来演示目录中能力、业务场景与调用方的关系。</p><h2>查询条件</h2><p><code>sample_period</code> 指定示例周期。</p><h2>返回内容</h2><p><code>sample_value</code> 返回示例数值。</p>"}, {"name": "sample_favorites", "title": "收藏分类", "purpose": "收藏分类", "category": "采购分析", "capabilityType": "读取", "capabilityTypeNote": "公开样例", "businessDomain": "采购分析", "toolkitService": "sample_buyer", "toolkit": "Sourcing", "catalogScopes": ["sourcing", "international"], "scope": "sourcing", "combinedUsage": {"lead": "收藏分类", "detail": "用虚构样例演示查询与契约说明。"}, "cli": "—", "cliStatus": "演示数据", "inputFields": [{"path": "sample_period", "type": "string", "description": "公开示例周期"}], "outputFields": [{"path": "sample_value", "type": "number", "description": "公开示例数值"}], "contractAvailable": true, "wrapper": "object", "timeFacts": [{"label": "统计范围", "value": "示例周期"}], "commercial": {"billingYidou": null}, "engineeringOwner": "演示团队", "productOwner": "演示团队", "callingSkills": [{"name": "sample_buyer_review", "usageScenario": "收藏分类"}], "warnings": [], "sourceNote": "虚构样例", "verificationNote": "演示版", "referencePath": "references/sample_favorites.md", "detailPath": "tools/sample_favorites.html", "detailHtml": "<h1>收藏分类</h1><p>虚构数据契约，用来演示目录中能力、业务场景与调用方的关系。</p><h2>查询条件</h2><p><code>sample_period</code> 指定示例周期。</p><h2>返回内容</h2><p><code>sample_value</code> 返回示例数值。</p>"}], "skills": [{"name": "sample_weekly_review", "plugin": "示例插件", "skillPath": "", "usageScenario": "访客趋势", "toolkit": "CGS", "businessDomain": "流量分析", "mcpNames": ["sample_visits", "sample_inquiries"], "mappedToolkits": ["CGS"], "mappedBusinessDomains": ["流量分析"], "services": ["sample_metrics"]}, {"name": "sample_publish_draft", "plugin": "示例插件", "skillPath": "", "usageScenario": "保存商品草稿", "toolkit": "GGS", "businessDomain": "商品管理", "mcpNames": ["sample_draft"], "mappedToolkits": ["GGS"], "mappedBusinessDomains": ["商品管理"], "services": ["sample_catalog"]}, {"name": "sample_buyer_review", "plugin": "示例插件", "skillPath": "", "usageScenario": "收藏分类", "toolkit": "Sourcing", "businessDomain": "采购分析", "mcpNames": ["sample_favorites"], "mappedToolkits": ["Sourcing"], "mappedBusinessDomains": ["采购分析"], "services": ["sample_buyer"]}], "meta": {"uniqueMcpCount": 4, "skillCount": 3, "serviceCount": 3, "asOf": "公开样例"}}</script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

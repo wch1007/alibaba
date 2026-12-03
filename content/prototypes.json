@@ -1,0 +1,30 @@
+[
+  {
+    "app": "accio-for-u",
+    "title": "Accio for U 原型库",
+    "path": "apps/accio-for-u/index.html",
+    "description": "从定制包进入六步预跑流程，或切换到新手任务 V6、每日推荐 V4；任务结果采用示例文档。",
+    "image": "app-accio.webp"
+  },
+  {
+    "app": "a4u-dashboard",
+    "title": "AI经营看板",
+    "path": "apps/a4u-dashboard/index.html?beta=8.0&bound=1",
+    "description": "进入 8.0 已绑店视图，打开店铺全景，选择指标、引用数据并继续追问。公开版展示流量、漏斗与待办。",
+    "image": "app-dashboard.webp"
+  },
+  {
+    "app": "mcp-list",
+    "title": "MCP 工具地图",
+    "path": "apps/mcp-list/index.html",
+    "description": "在工具地图和 Skill 地图间切换，搜索并下载契约。公开版含 4 个示例工具和 3 个示例 Skill。",
+    "image": "app-mcp.webp"
+  },
+  {
+    "app": "quality-trends",
+    "title": "版本质量趋势",
+    "path": "apps/quality-trends/index.html",
+    "description": "切换日期与版本，比较问题率、样本量和响应耗时，并在明细表核对趋势。",
+    "image": "app-quality.webp"
+  }
+]

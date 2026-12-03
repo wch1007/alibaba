@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="29.3945" height="29.3906" viewBox="0 0 29.3945 29.3906" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Vector">
+<use xlink:href="#stroke0_0_26" fill="#1EAD6F"/>
+<mask id="stroke1_0_26" maskUnits="userSpaceOnUse" x="-0.304751" y="-0.305097" width="30" height="30" fill="black">
+<rect fill="white" x="-0.304751" y="-0.305097" width="30" height="30"/>
+<use xlink:href="#stroke0_0_26"/>
+</mask>
+<path d="M26.4491 8.98449L4.10272 1.76798C2.38173 1.35093 1.27313 2.79212 1.84855 4.23331L9.80941 26.7645C10.3268 28.005 12.3803 28.005 12.9399 26.7645L16.7356 16.8873C16.9203 16.4333 17.121 16.1588 17.6119 15.9318L26.7922 12.2786C27.9853 11.6663 28.1279 9.5124 26.4491 8.96865V8.98449Z" stroke-width="3.3913" stroke="white" mask="url(#stroke1_0_26)"/>
+</g>
+<defs>
+<path id="stroke0_0_26" d="M26.4491 8.98449L4.10272 1.76798C2.38173 1.35093 1.27313 2.79212 1.84855 4.23331L9.80941 26.7645C10.3268 28.005 12.3803 28.005 12.9399 26.7645L16.7356 16.8873C16.9203 16.4333 17.121 16.1588 17.6119 15.9318L26.7922 12.2786C27.9853 11.6663 28.1279 9.5124 26.4491 8.96865V8.98449Z"/>
+</defs>
+</svg>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="商家经营分析质量趋势的交互演示，全部数值来自虚构样例。">
+  <title>经营分析质量趋势 · 产品演示</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./chart.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header><div class="header-content">
+    <div class="eyebrow">产品演示 / 质量评估</div>
+    <h1>经营分析质量趋势</h1>
+    <p>按日期或版本查看问题率、响应耗时和评估样本量。</p>
+    <div class="sample-note"><span></span>虚构样例 · 2025 年 4 月 1 日至 28 日</div>
+  </div></header>
+  <main>
+    <section class="summary" aria-label="所选周期概览">
+      <div><span>评估样本</span><strong id="sampleCount">—</strong></div>
+      <div><span>问题率</span><strong id="issueRate">—</strong></div>
+      <div><span>严重问题率</span><strong id="poorRate">—</strong></div>
+      <div><span>响应耗时 P90</span><strong id="duration">—</strong></div>
+    </section>
+    <section class="panel" aria-label="趋势分析">
+      <div class="panel-heading"><h2>趋势分析</h2><label class="range">统计周期
+        <select id="range"><option value="7">近 7 天</option><option value="14">近 14 天</option><option value="28" selected>全部 28 天</option></select>
+      </label></div>
+      <div class="filter-row">
+        <div class="group" role="group" aria-label="聚合维度"><button type="button" data-view="daily" aria-pressed="true">日级趋势</button><button type="button" data-view="versions" aria-pressed="false">版本对比</button></div>
+        <div class="group" role="group" aria-label="评估指标"><button type="button" data-metric="quality" aria-pressed="true">问题率</button><button type="button" data-metric="duration" aria-pressed="false">响应耗时</button><button type="button" data-metric="volume" aria-pressed="false">样本量</button></div>
+        <label class="smooth"><input type="checkbox" id="smooth">平滑趋势</label>
+      </div>
+      <div id="chartScroll"><div id="chart"></div></div>
+      <div class="footnote" id="chartNote" aria-live="polite"></div>
+    </section>
+    <details class="panel details"><summary>查看样例明细</summary><div class="table-scroll">
+      <table><thead><tr><th scope="col" id="dimension">日期</th><th scope="col">样本量</th><th scope="col">问题率</th><th scope="col">严重问题率</th><th scope="col">耗时 P50</th><th scope="col">耗时 P90</th></tr></thead><tbody id="rows"></tbody></table>
+    </div></details>
+  </main>
+  <div id="chartTooltip" role="tooltip"></div>
+</body>
+</html>

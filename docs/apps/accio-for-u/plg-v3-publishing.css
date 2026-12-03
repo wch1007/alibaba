@@ -1,0 +1,71 @@
+.v3-publish-clarify {
+  position:relative;
+  width:min(100%,720px);
+  margin:20px 0 28px;
+  overflow:hidden;
+  border:1px solid #e0e3e5;
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 2px 8px #23372c0b;
+  color:#292d31;
+  font-size:14px;
+  line-height:1.8;
+}
+.v3-publish-clarify::before {
+  position:absolute;
+  inset:0 0 auto;
+  height:2px;
+  background:linear-gradient(90deg,#17be7e 0 70%,transparent 70%);
+  content:"";
+}
+.v3-publish-clarify>header { padding:15px 21px; border-bottom:1px solid #eceeef; }
+.v3-publish-clarify>header h3 { margin:0; font-size:15px; font-weight:600; color:#4c5057; }
+.v3-publish-clarify-body { padding:20px 21px 18px; }
+.v3-publish-clarify-body>p { margin:0 0 12px; }
+.v3-publish-clarify ol { margin:0 0 19px; padding-left:22px; }
+.v3-publish-clarify li { margin:8px 0; padding-left:1px; }
+.v3-publish-clarify li strong { display:block; font-weight:600; }
+.v3-publish-clarify li span { color:#707780; font-size:13px; }
+.v3-publish-reply-label { display:block; margin-bottom:6px; color:#697079; font-size:12px; }
+.v3-publish-clarify textarea {
+  display:block;
+  width:100%;
+  min-height:114px;
+  padding:12px 14px;
+  resize:vertical;
+  border:1px solid #73787e;
+  border-radius:12px;
+  background:#fff;
+  color:#282c30;
+  font:inherit;
+  line-height:1.7;
+}
+.v3-publish-clarify textarea:focus { border-color:#30383c; outline:2px solid #dae8e0; outline-offset:1px; }
+.v3-publish-clarify textarea::placeholder { color:#a0a5ab; }
+.v3-publish-upload { padding:11px 13px; margin-top:11px; border:1px dashed #d6dadd; border-radius:11px; background:#fdfefe; }
+.v3-publish-upload>label { display:block; margin-bottom:7px; color:#727980; font-size:12px; }
+.v3-publish-upload input { display:block; width:100%; color:#868d93; font:inherit; font-size:12px; }
+.v3-publish-upload input::file-selector-button { padding:5px 10px; margin-right:10px; border:1px solid #d6dedd; border-radius:6px; background:#fff; color:#526b5c; font:inherit; cursor:pointer; }
+.v3-publish-upload>span { display:block; margin-top:5px; color:#53655b; font-size:12px; overflow-wrap:anywhere; }
+.v3-publish-upload>span:empty { display:none; }
+.v3-publish-templates { margin-top:16px; }
+.v3-publish-templates summary { width:fit-content; color:#596d61; font-size:12px; cursor:pointer; }
+.v3-publish-template { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:10px 0; border-bottom:1px solid #edf0ee; }
+.v3-publish-template>div { min-width:0; }
+.v3-publish-template strong { display:block; font-size:12px; font-weight:500; color:#4b5850; }
+.v3-publish-template a { display:inline-block; color:#909b94; font-size:11px; text-decoration:underline; text-underline-offset:3px; }
+.v3-publish-template button { flex:none; padding:5px 10px; border:1px solid #d7e4dc; border-radius:7px; background:#f9fcfa; color:#587c66; font-size:11px; cursor:pointer; }
+.v3-publish-template button[aria-pressed="true"] { border-color:#75ae92; background:#e6f5ed; color:#215e42; }
+.v3-publish-clarify .v3-publish-feedback { margin:12px 0 0; color:#9d3b28; font-size:12px; }
+.v3-publish-clarify .v3-publish-feedback:empty { display:none; }
+.tf-user-turn .v3-publish-attached { display:block; margin-top:6px; color:#53655b; overflow-wrap:anywhere; }
+.v3-publish-clarify>footer { display:flex; justify-content:flex-end; padding:14px 21px; border-top:1px solid #eceeef; }
+.v3-publish-clarify>footer button { min-width:68px; padding:8px 18px; border:1px solid #252727; border-radius:10px; background:#252727; color:#fff; font:inherit; font-weight:500; cursor:pointer; }
+.v3-publish-clarify>footer button:hover { background:#3a3f3b; }
+.v3-publish-clarify button:focus-visible,.v3-publish-templates summary:focus-visible,.v3-publish-template a:focus-visible { outline:2px solid #88c9aa; outline-offset:3px; }
+@media(max-width:620px) {
+  .v3-publish-clarify { border-radius:12px; }
+  .v3-publish-clarify>header,.v3-publish-clarify>footer { padding:13px 16px; }
+  .v3-publish-clarify-body { padding:16px; }
+  .v3-publish-template { align-items:flex-start; }
+}

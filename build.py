@@ -22,7 +22,12 @@ materials = load("materials") + load("posters")
 records = load("records")
 figures = load("figures")
 demos = load("demos")
-groups = ["经营产品", "产品基础", "调研与实践"]
+plan = load("workstreams")
+streams = {w["slug"]: w for w in plan["projects"]}
+phases = plan["phases"]
+stream_assets = load("workstream-materials")
+apps = load("prototypes")
+phase_names = {key: phase["title"] for phase in phases for key in phase["projects"]}
 e = escape
 
 
@@ -55,7 +60,9 @@ def shell(title, body, root="", active="", desc="", project=None):
              ("原型演示", "demos/index.html", "demo", "demos"),
              ("个人工作记录", "records/index.html", "doc", "records"), ("个人背景", "about.html", "person", "about")]
     top_links = "".join(nav(label,target,glyph,active == key) for label,target,glyph,key in pages)
-    project_links = "".join(nav(p["title"],"projects/"+p["slug"]+".html","folder",project == p["slug"]) for p in cases)
+    project_links = "".join('<div class="tree-phase">'+e(phase["title"])+'</div>'+ "".join(
+        nav(streams[key].get("nav",streams[key]["title"]),"workstreams/"+key+".html","folder",project == key)
+        for key in phase["projects"]) for phase in phases)
     description = e(desc or "王城昊的产品项目、工作文档和原型演示。",quote=True)
     return f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -66,7 +73,7 @@ def shell(title, body, root="", active="", desc="", project=None):
 <a class="brand" href="{root}index.html"><span class="brandmark" aria-hidden="true"></span>望城工作空间</a><span class="app-divider"></span><span class="app-name">产品知识库</span>
 <a class="global-search" href="{root}library.html#library-search">{icon("search")}<span>搜索文档</span></a><a class="avatar" href="{root}about.html" aria-label="王城昊的个人背景">望</a></header>
 <div class="workspace"><aside class="sidebar" id="sidebar" aria-label="知识库目录"><div class="side-caption">工作空间</div><nav aria-label="页面导航">{top_links}<!-- LOCAL_NAV --></nav>
-<div class="side-heading"><span>项目目录</span><a href="{root}projects/index.html" aria-label="查看项目目录">{len(cases)}</a></div><nav class="project-tree" aria-label="项目目录">{project_links}</nav></aside>
+<div class="side-heading"><span>项目目录</span><a href="{root}projects/index.html" aria-label="查看项目目录">{len(streams)}</a></div><nav class="project-tree" aria-label="项目目录">{project_links}</nav></aside>
 <div class="canvas"><main class="wrap" id="main">{body}</main><footer class="wrap foot"><span>王城昊 · 产品知识库</span><a href="{root}library.html">文档索引</a></footer></div></div>
 <dialog class="image-viewer" aria-label="配图预览"><header><strong>配图预览</strong><button type="button" data-close>关闭</button></header><img alt=""><p></p></dialog></body></html>'''
 
@@ -100,34 +107,64 @@ def project_demo(slug):
     return next((d for d in demos if d["project"] == slug), None)
 
 
-def project_card(p, featured):
-    slug = p["slug"]
-    cover = ""
-    if featured:
-        source = next((f["file"] for f in project_figures(slug)), None)
-        demo = project_demo(slug)
-        if not source and demo:
-            source = demo["preview"]
-        if not source:
-            source = next((m["image"] for m in materials if m["project"] == slug and m.get("image")), None)
-        if source:
-            cover = f'<div class="card-preview"><img src="assets/{e(source)}" alt="" loading="lazy"></div>'
-    meta = f'<div class="cardmeta"><span>{e(p["group"])}</span><small>{e(p["period"])}</small></div>'
-    return f'<a class="casecard {"featured" if featured else "compact"}" href="projects/{slug}.html" data-item data-group="{e(p["group"])}">{cover}<div class="cardbody">{meta}<h3>{e(p["title"])}</h3><p>{e(p["summary"])}</p></div></a>'
+def stream_links(keys, root):
+    return "".join(doc_row(root+"workstreams/"+key+".html","项目",streams[key]["title"],phase_names[key]) for key in keys)
+
+
+def related_streams(topic):
+    return [key for key, stream in streams.items() if topic in stream["legacy"]]
+
+
+def probation_figure(root):
+    file=root+"assets/probation-timeline.jpg"
+    return f'<figure class="sourcefigure"><a data-zoom href="{file}"><img src="{file}" alt="试用期成长时间线，从 7 月入职到 10 月答辩" loading="lazy"></a><figcaption>语雀《试用期述职》 · 2026 年 10 月 13 日答辩</figcaption></figure>'
+
+
+def phase_directory(root):
+    sections = []
+    for phase in phases:
+        group = []
+        for key in phase["projects"]:
+            stream = streams[key]
+            image = stream_assets[key]["cover"]
+            group.append(f'<a class="stream-card" href="{root}workstreams/{key}.html"><img loading="lazy" alt="" src="{root}assets/{e(image)}"><div><h3>{e(stream["title"])}</h3><p>{e(stream["summary"])}</p></div></a>')
+        evidence = ('<details class="phase-evidence"><summary>查看答辩中的时间线</summary>'+probation_figure(root)+'</details>') if phase["id"]=="before-october" else ""
+        sections.append(f'<section class="phase-block" id="{streams[phase["projects"][0]]["phase"]}"><header><h2>{e(phase["title"])}</h2><span>{e(phase["period"])}</span></header><p>{e(phase["intro"])}</p><div class="stream-grid">{"".join(group)}</div>{evidence}</section>')
+    return "".join(sections)
+
+
+def workstream_page(w):
+    key = w["slug"]
+    asset = stream_assets[key]
+    entries = [("demo","产品演示"),("context","项目背景"),("milestones","项目节奏"),("decisions","产品决策"),("sources","项目资料")]
+    links = "".join(f'<a class="button outline" href="../{e(url,quote=True)}">{e(title)} ↗</a>' for title,url in asset["links"])
+    gallery = figure_gallery([next(f for f in figures if f["file"]==file) for file in asset["figures"]])
+    screen = ""
+    if asset.get("screen"):
+        screen = f'<figure class="app-shot"><a href="../{e(asset["links"][0][1],quote=True)}"><img src="../assets/{asset["cover"]}" alt="{e(asset["screen"])}"></a><figcaption>{e(asset["screen"])} · 公开演示截图</figcaption></figure>'
+    timeline_rows = [(m["when"],m["title"],m["summary"]) for m in w["milestones"]]
+    decision_rows = [(m["title"],m["body"]) for m in w["decisions"]]
+    files = "".join(reading_link(next(m for m in materials if m["slug"]==slug),"../") for slug in asset["readings"])
+    topics = "".join(doc_row("../projects/"+slug+".html","专题",by_slug[slug]["title"],"专题资料") for slug in w["legacy"] if slug!="onboarding")
+    raw = private_login("项目主线/"+key+".md")
+    original_heading = ('<p class="access-note">答辩原题 · '+e(w["defense_heading"])+'</p>') if w.get("defense_heading") else ""
+    return f'''{crumb("项目目录","../projects/index.html",phase_names[key])}{pagehead(w["title"],w["summary"])}{original_heading}
+<div class="doc-layout"><article class="reading"><section id="demo"><h2>产品演示</h2><div class="actions">{links}</div>{screen}{gallery}</section>
+<section id="context"><h2>项目背景</h2><p>{e(w["background"])}</p></section>
+<section id="milestones"><h2>项目节奏</h2>{timeline({"milestones":timeline_rows})}</section>
+<section id="decisions"><h2>产品决策</h2>{decisions({"decisions":decision_rows})}</section>
+<section id="sources"><h2>项目资料</h2>{files}{topics}<div class="sourcebox"><a class="textlink" data-stream-source="{key}" href="{raw}">查看本项目的语雀原文与源码（私有）</a></div></section></article>{outline(entries)}</div>'''
 
 
 def home():
     quick = ''.join(f'<a href="records/{r["slug"]}.html">{icon("doc")}<strong>{e(r["title"])}</strong></a>' for r in records)
-    featured = "".join(project_card(p,True) for p in cases[:3])
-    other = "".join(project_card(p,False) for p in cases[3:])
     return f'''{crumb("工作空间","index.html","知识库首页")}
 <section class="hero"><div><p class="role">阿里国际 · Accio Work</p><h1>王城昊 <span lang="en">Caelen Wang</span></h1><p class="job">AI 产品经理</p>
 <p class="intro">负责商家经营分析、个性化策略和经营工作台产品。毕业于清华大学和华盛顿大学 GIX，曾参与机器人与端侧 AI 产品设计。</p>
 <div class="actions"><a class="button" href="#projects">浏览项目档案</a><a class="textlink" href="demos/index.html">原型演示</a><a class="textlink" href="about.html">个人背景</a></div></div>
 <figure class="portrait"><img src="assets/accio-speaking-v2.webp" alt="王城昊在阿里国际介绍 Accio Work" fetchpriority="high"><figcaption>Accio Work 产品分享</figcaption></figure></section>
 <!-- PRIVATE_STRIP_BEGIN --><section class="sourcebar" aria-label="个人重点档案"><h2>个人工作记录</h2><div>{quick}</div></section><!-- PRIVATE_STRIP_END -->
-<section id="projects" class="projects" data-collection><div class="sectiontop"><h2>项目目录 <small>{len(cases)}</small></h2>{filters(groups)}</div>
-<div class="featured-grid">{featured}</div><div class="compact-grid">{other}</div></section>
+<section id="projects" class="projects">{phase_directory("")}</section>
 <section class="bottomcall"><div><h2>产品文档</h2><p>查阅项目说明、验收记录和原型设计依据。</p></div><a class="button outline" href="library.html">打开文档索引</a></section>'''
 
 
@@ -175,7 +212,12 @@ def demo_directory():
         cards.append(f'''<article class="demo-card"><a class="demo-cover" href="../{d["file"]}"><img src="../assets/{d["preview"]}" loading="lazy" alt="{e(d["title"],quote=True)}"></a>
 <div><span class="type">{e(by_slug[slug]["title"])}</span><h2>{e(d["title"])}</h2><p>{e(d["caption"])}</p><div class="actions">
 <a class="button outline" href="../{d["file"]}">打开原型</a><a class="textlink" href="../projects/{slug}.html#demo">项目说明</a></div></div></article>''')
-    return crumb("工作空间","../index.html","原型演示")+pagehead("原型演示","从语雀项目文档收录或引用的产品原型中选取交互模块，可独立操作。")+'<div class="demo-library">'+''.join(cards)+'</div>'
+    full = []
+    for app in apps:
+        url = "../"+e(app["path"],quote=True)
+        full.append(f'<article class="demo-card"><a class="demo-cover" href="{url}"><img src="../assets/{app["image"]}" alt="{e(app["title"])}界面" loading="lazy"></a><div><h2>{e(app["title"])}</h2><p>{e(app["description"])}</p><a class="button outline" href="{url}">打开演示</a></div></article>')
+    return (crumb("工作空间","../index.html","原型演示")+pagehead("原型演示","从源码迁移的产品界面可直接操作。公开演示使用示例数据。")
+            +'<div class="demo-library">'+''.join(full)+f'</div><div class="sourcebox"><a href="{private_login("原型源码/README.md")}" data-code-directory>查看代码组全部 8 个仓库的源码清单（私有）</a></div><h2 class="library-section">语雀文档中的交互片段</h2><div class="demo-library">'+''.join(cards)+'</div>')
 
 
 def reading_link(m, root):
@@ -227,10 +269,11 @@ def note_page(p):
 
 def record_page(r):
     originals = "".join(f'<a class="materialrow" data-record-original="{key}" href="{private_login("records/"+key+".md")}"><span class="type">原文</span><strong>{e(title)}</strong><small>登录 GitHub 阅读</small></a>' for key,title in r["sources"])
-    related = "".join(doc_row("../projects/"+s+".html","项目",by_slug[s]["title"],"项目文档") for s in r["projects"])
+    related = stream_links(phases[0]["projects"] if r["slug"]=="probation" else (
+        phases[1]["projects"] if r["slug"]=="okr" else list(streams)), "../")
     return f'''{crumb("个人工作记录","index.html",r["title"])}{pagehead(r["title"],r["summary"])}
 <div class="doc-layout"><article class="article"><section id="overview"><h2>记录说明</h2>{''.join('<p>'+e(t)+'</p>' for t in r["paragraphs"])}</section>
-<section id="originals"><h2>语雀原文归档</h2><p class="access-note">使用有私库访问权限的 GitHub 账号登录后，将返回所选文档。</p>{originals}</section>
+<section id="originals"><h2>语雀原文归档</h2>{probation_figure("../") if r["slug"]=="probation" else ""}<p class="access-note">使用有私库访问权限的 GitHub 账号登录后，将返回所选文档。</p>{originals}</section>
 <section id="related"><h2>相关项目</h2>{related}</section></article>{outline([("overview","记录说明"),("originals","语雀原文归档"),("related","相关项目")])}</div>'''
 
 
@@ -238,16 +281,22 @@ def library():
     entries = []
     def add(group,search,row):
         entries.append(f'<div data-item data-group="{e(group)}" data-search="{e(search,quote=True)}">{row}</div>')
+    for phase in phases:
+        for key in phase["projects"]:
+            w=streams[key]
+            add(phase["title"],w["title"]+" "+w["summary"],doc_row("workstreams/"+key+".html","项目",w["title"],phase["title"]))
     for m in materials:
-        p=by_slug[m["project"]]
-        add(p["group"],p["title"]+" "+m["source"]+" "+" ".join(m["paragraphs"]),reading_link(m,""))
+        keys=[key for key,asset in stream_assets.items() if m["slug"] in asset["readings"]]
+        owners=" ".join(streams[key]["title"] for key in keys)
+        add("专题资料",owners+" "+m["source"]+" "+" ".join(m["paragraphs"]),reading_link(m,""))
     for p in cases:
-        add(p["group"],p["summary"],doc_row("notes/"+p["slug"]+".html","笔记",p["title"]+" · 项目笔记",p["period"]))
+        owners=" ".join(streams[key]["title"] for key in related_streams(p["slug"]))
+        add("专题资料",owners+" "+p["summary"],doc_row("projects/"+p["slug"]+".html","专题",p["title"],"专题资料"))
     for r in records:
         add("个人记录",r["summary"],doc_row("records/"+r["slug"]+".html","档案",r["title"],"个人工作记录"))
     return f'''{crumb("工作空间","index.html","文档索引")}{pagehead("文档索引","按项目或关键词查找需求说明、设计决策、验收记录和个人工作文档。")}
 <section data-collection class="library"><label class="searchlabel">{icon("search")}<input id="library-search" type="search" aria-label="搜索文档" placeholder="搜索标题、项目或正文关键词" data-searchbox></label>
-{filters(groups+["个人记录"])}<div class="list-head"><span>类型</span><span>文档名称</span><span>时间 / 分类</span></div><div class="readinglist">{''.join(entries)}</div>
+{filters([p["title"] for p in phases]+["专题资料","个人记录"])}<div class="list-head"><span>类型</span><span>文档名称</span><span>时间 / 分类</span></div><div class="readinglist">{''.join(entries)}</div>
 <p data-empty hidden>没有匹配的文档，请调整关键词或筛选条件。</p></section>'''
 
 
@@ -257,9 +306,11 @@ def article(m):
     if m.get("image"):
         image=source_figure({"title":m["title"],"caption":m.get("caption",""),"source":m["source"],"file":m["image"]})
     added = "".join(source_figure(f) for f in project_figures(p["slug"]) if f.get("reading")==m["slug"])
+    owners=[key for key,asset in stream_assets.items() if m["slug"] in asset["readings"]]
+    related=stream_links(owners,"../") if owners else doc_row("../projects/"+p["slug"]+".html","专题",p["title"],"相关演示与资料")
     return f'''{crumb("文档索引","../library.html",p["title"])}<article class="article single"><div class="headmeta"><span>{e(p["title"])}</span><span>{e(m["date"])}</span></div>
 {pagehead(m["title"])}{''.join('<p>'+e(t)+'</p>' for t in m["paragraphs"])}{added}{image}<div class="sourcebox"><strong>文档来源</strong><p>{e(m["source"])}</p></div>
-<a class="textlink" href="../projects/{p["slug"]}.html#demo">查看项目与产品演示</a></article>'''
+{related}</article>'''
 
 
 def about():
@@ -274,6 +325,10 @@ def about():
 
 
 def validate_content():
+    ids = [key for phase in phases for key in phase["projects"]]
+    assert len(ids) == len(set(ids)) == len(streams) and set(ids) == set(stream_assets) == set(streams)
+    for w in streams.values():
+        assert set(w["legacy"]) <= by_slug.keys()
     assert len(cases)==len(by_slug)
     assert len({m["slug"] for m in materials})==len(materials)
     for m in materials+figures+demos:
@@ -296,13 +351,16 @@ def build():
     write("about.html",shell("个人背景",about(),active="about"))
     write("library.html",shell("文档索引",library(),active="materials"))
     write("demos/index.html",shell("原型演示",demo_directory(),"../","demos"))
+    write("projects/index.html",shell("项目目录",crumb("工作空间","../index.html","项目目录")+pagehead("项目目录")+phase_directory("../"),"../","projects"))
+    for key,w in streams.items():
+        write("workstreams/"+key+".html",shell(w["title"],workstream_page(w),"../","projects",w["summary"],key))
     for r in records:
         write("records/"+r["slug"]+".html",shell(r["title"],record_page(r),"../","records",r["summary"]))
     indexes = [
         ("records","个人工作记录","records",[(r["slug"],"档案",r["title"],"导读与原件") for r in records]),
         ("reading","产品文档","materials",[(m["slug"],"图文" if m.get("image") else "文档",m["title"],m["date"]) for m in materials]),
         ("notes","项目笔记","materials",[(p["slug"],"笔记",p["title"],p["period"]) for p in cases]),
-        ("projects","项目目录","projects",[(p["slug"],"项目",p["title"],p["period"]) for p in cases]),
+
     ]
     for folder,title,active,items in indexes:
         rows="".join(doc_row(slug+".html",kind,name,detail) for slug,kind,name,detail in items)

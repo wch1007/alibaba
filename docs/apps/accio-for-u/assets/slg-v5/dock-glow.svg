@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="231.015" height="136.161" viewBox="0 0 231.015 136.161" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ellipse 13" filter="url(#filter0_f_0_864)">
+<path d="M181.715 61.3C181.715 63.6732 174.228 81.9056 160.723 86.4643C148.853 90.4709 133.861 62.7411 118.737 65.9785C103.015 69.3442 88.2312 86.4572 76.3951 86.4572C40.2204 86.4572 50.7148 67.9274 50.7148 61.3C50.7148 54.6726 80.0402 49.3 116.215 49.3C152.389 49.3 181.715 54.6726 181.715 61.3Z" fill="url(#paint0_linear_0_864)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_864" x="8.2302e-07" y="0" width="231.015" height="136.161" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="24.65" result="effect1_foregroundBlur_0_864"/>
+</filter>
+<linearGradient id="paint0_linear_0_864" x1="181.715" y1="68.0805" x2="49.3701" y2="65.0347" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C2F8E1"/>
+<stop offset="0.5" stop-color="#BCF1E1"/>
+<stop offset="1" stop-color="#C6EAED"/>
+</linearGradient>
+</defs>
+</svg>
