@@ -111,7 +111,8 @@ def validate_content():
 if __name__=="__main__":
     validate_content()
     write("index.html",shell("王城昊的产品档案",home()))
-    write("about.html",shell("关于王城昊",about(),active="about"))
+    personal = '<section class="bottomcall"><div><p class="overline">PERSONAL RECORDS</p><h2>个人目标与阶段回顾</h2><p>个人 OKR、绩效记录和试用期述职来自语雀原文，收录于有访问权限的工作档案。</p></div><a class="button outline" href="https://github.com/wch1007/alibaba-work-archive">访问私有工作档案</a></section>'
+    write("about.html",shell("关于王城昊",about()+personal,active="about"))
     write("library.html",shell("资料索引",library(),active="materials"))
     for p in cases:
         write("projects/"+p["slug"]+".html",shell(p["title"],project_page(p),"../","projects",p["summary"]))
