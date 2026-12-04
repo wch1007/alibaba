@@ -4,21 +4,30 @@
     "file": "yuque-dashboard-trend.webp",
     "title": "经营趋势与后续追问",
     "caption": "在同一页面切换统计周期，查看趋势后可继续分析订单或流量变化。图中曲线来自原型演示数据。",
-    "source": "语雀 · 店铺全景看板 · 产品原型（界面节选）"
+    "source": {
+      "title": "生意助手看板 · 店铺全景",
+      "path": "requirements/store-dashboard.md"
+    }
   },
   {
     "project": "dashboard",
     "file": "yuque-dashboard-categories.webp",
     "title": "行业看板的类目选择",
     "caption": "从已订阅行业选择需要关注的三级类目，保存后更新看板。",
-    "source": "语雀 · 店铺全景看板 · 产品原型（界面节选）"
+    "source": {
+      "title": "生意助手看板 · 店铺全景",
+      "path": "requirements/store-dashboard.md"
+    }
   },
   {
     "project": "dashboard",
     "file": "yuque-dashboard-custom.webp",
     "title": "自定义看板需求提交",
     "caption": "商家可填写希望跟踪的问题并上传文件，供产品团队评估所需模块与数据。",
-    "source": "语雀 · 店铺全景看板 · 自定义看板原型（界面节选）",
+    "source": {
+      "title": "生意助手看板 · 店铺全景",
+      "path": "requirements/store-dashboard.md"
+    },
     "reading": "review-dashboard-changes"
   },
   {
@@ -26,14 +35,20 @@
     "file": "yuque-strategy-preferences.webp",
     "title": "经营偏好的确认状态",
     "caption": "档案把重点产品线、目标市场和买家类型列为可确认字段。尚未提供的信息保留为待补充。",
-    "source": "语雀 · 店铺画像及选品策略修改建议（界面节选）"
+    "source": {
+      "title": "店铺画像及选品策略修改建议",
+      "path": "requirements/shop-strategy-review.md"
+    }
   },
   {
     "project": "accio-for-u",
     "file": "yuque-strategy-save.webp",
     "title": "策略文件的入库确认",
     "caption": "生成策略文件后，商家选择写入知识库或保留本地副本，决定后续会话能否引用。",
-    "source": "语雀 · Accio for U 商家功能介绍（界面节选）",
+    "source": {
+      "title": "Accio for U 商家介绍",
+      "path": "requirements/merchant-strategy-guide.md"
+    },
     "reading": "strategy-poster"
   },
   {
@@ -41,7 +56,10 @@
     "file": "yuque-recommendation-draft.webp",
     "title": "推荐任务进入输入框",
     "caption": "点击推荐项后展示任务来源、负责助手与完整问题，商家可以修改后发送。",
-    "source": "语雀 · 每日推荐 · 交互原型（界面节选）",
+    "source": {
+      "title": "每日推荐 · 已发送条件的复用",
+      "path": "requirements/daily-recommend.md"
+    },
     "reading": "editable-first-prompt"
   },
   {
@@ -49,28 +67,40 @@
     "file": "yuque-onboarding-consent.webp",
     "title": "店铺关联与数据授权",
     "caption": "继续关联前列出店铺资料、商品、经营流量和历史会话四类数据范围。",
-    "source": "语雀 · 国际站与 1688 首次使用流程（界面节选）"
+    "source": {
+      "title": "首用 PRD · 绑店与新手任务",
+      "path": "requirements/onboarding-prd.md"
+    }
   },
   {
     "project": "store-analysis",
     "file": "yuque-store-funnel.webp",
     "title": "商机漏斗与买家质量",
     "caption": "左侧依次展示访问、商机和订单，右侧并列数量、占比和同行平均。画面为店铺全景原型的演示数据。",
-    "source": "语雀 · 店铺全景看板 · 商机分析原型（界面节选）"
+    "source": {
+      "title": "生意助手看板 · 店铺全景",
+      "path": "requirements/store-dashboard.md"
+    }
   },
   {
     "project": "store-analysis",
     "file": "yuque-inquiry-definition.webp",
     "title": "询盘转化率口径",
     "caption": "通过指标提示确认分子、分母，再将询盘转化率写入经营报告。",
-    "source": "语雀 · 店铺经营分析 · 指标口径核查（界面节选）"
+    "source": {
+      "title": "店铺经营分析 Skill 调优",
+      "path": "requirements/shop-skill-optimization.md"
+    }
   },
   {
     "project": "evaluation",
     "file": "yuque-quality-controls.webp",
     "title": "质量趋势的筛选与口径",
     "caption": "可切换原始值与趋势拟合、调整日期范围，并在问题率、耗时分位数和样本量之间切换。",
-    "source": "语雀 · 版本质量趋势 · 看板界面（界面节选）",
+    "source": {
+      "title": "试用期述职 2.4",
+      "path": "requirements/trial-review-24.md"
+    },
     "reading": "verify-the-deliverable"
   },
   {
@@ -78,7 +108,10 @@
     "file": "yuque-mcp-filters.webp",
     "title": "工具定位与接入核查",
     "caption": "目录支持按业务问题、指标或字段搜索。选定工具后，还需核对输入、返回值与时间口径。",
-    "source": "语雀 · 国际站生意助手 MCP 目录 · 使用说明（界面节选）",
+    "source": {
+      "title": "试用期述职 2.4",
+      "path": "requirements/trial-review-24.md"
+    },
     "reading": "snapshot-or-running-total"
   },
   {
@@ -86,7 +119,10 @@
     "file": "yuque-product-inventory.webp",
     "title": "商品盘点与圈品的能力拆分",
     "caption": "方案将全店盘点、条件圈品、效果联表、批量诊断和优化交接拆为五项，各自对应一类可核验的产物。",
-    "source": "语雀 · 商品资产盘点与圈品 · 能力提案（界面节选）",
+    "source": {
+      "title": "商品资产盘点与圈品 Skill 提案",
+      "path": "requirements/product-inventory.md"
+    },
     "reading": "count-products-before-paging"
   },
   {
@@ -94,7 +130,10 @@
     "file": "yuque-listing-inputs.webp",
     "title": "发品素材的三种来源",
     "caption": "示例区分站外商品链接、店铺参考品和图文表格，展示可进入发品草稿的输入。",
-    "source": "语雀 · 新手任务创意图 · 发品场景示例（界面节选）",
+    "source": {
+      "title": "SLG Onboarding 创意图需求",
+      "path": "requirements/onboarding-assets.md"
+    },
     "reading": "listing-poster"
   },
   {
@@ -102,21 +141,30 @@
     "file": "yuque-agent-team.webp",
     "title": "创建专家团队",
     "caption": "从可用智能体中选择成员。原型批注在右侧标出了任务分工和协作关系。",
-    "source": "语雀 · 预制智能体 · 团队配置原型（界面节选）"
+    "source": {
+      "title": "AWB 官方预制智能体",
+      "path": "requirements/agent-team-design.md"
+    }
   },
   {
     "project": "research",
     "file": "yuque-role-permissions.webp",
     "title": "现场梳理的三层权限",
     "caption": "调研记录分别说明谁能使用专家、谁能调用技能，以及连接器允许访问的数据和操作。",
-    "source": "语雀 · 西北商家调研 · 现场记录（界面节选）"
+    "source": {
+      "title": "西北大区商家调研现场记录",
+      "path": "requirements/northwest-merchant-research.md"
+    }
   },
   {
     "project": "marketing",
     "file": "yuque-campaign-status.webp",
     "title": "广告计划状态核对",
     "caption": "诊断记录列出投放中、待投放、已暂停和已结束等状态，用于核对广告计划的实际投放情况。",
-    "source": "语雀 · 广告策略修改建议 · 状态核对（界面节选）",
+    "source": {
+      "title": "广告策略修改建议",
+      "path": "requirements/ad-strategy-review.md"
+    },
     "reading": "test-one-ad-variable"
   },
   {
@@ -124,7 +172,10 @@
     "file": "yuque-buyer-followup.webp",
     "title": "询盘跟进的优先顺序",
     "caption": "匿名示例按适配信息、采购数量和交期三类待确认事项安排下一步跟进。",
-    "source": "语雀 · 新手任务创意图 · 历史询盘示例（界面节选）",
+    "source": {
+      "title": "SLG Onboarding 创意图需求",
+      "path": "requirements/onboarding-assets.md"
+    },
     "reading": "inquiry-poster"
   },
   {
@@ -132,6 +183,9 @@
     "file": "yuque-strategy-next.webp",
     "title": "策略包交付后的补充动作",
     "caption": "示例指令引用店铺档案、选品和广告策略三个文件，商家逐项确认后再更新策略。",
-    "source": "语雀 · Accio for U · 使用手册（界面节选）"
+    "source": {
+      "title": "Accio for U 一期使用手册及典型产物",
+      "path": "requirements/a4u-handbook.md"
+    }
   }
 ]

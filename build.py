@@ -43,9 +43,14 @@ def private_login(path):
     return "https://github.com/login?" + urlencode({"return_to": target})
 
 
-def evidence_link(project, kind, key):
-    url=private_login("references/"+project+".md")
-    return f' · <a class="evidence-link" data-source-kind="{kind}" data-source-key="{e(key,quote=True)}" href="{url}">查看来源（私有）</a>'
+def source_documents(sources):
+    by_path = {}
+    for source in sources:
+        by_path.setdefault(source["path"], source["title"])
+    if not by_path:
+        return ""
+    links = "".join(f'<li><a data-document="{e(path,quote=True)}" href="{private_login(path)}">{e(title)}</a></li>' for path,title in by_path.items())
+    return f'<div class="document-refs"><h3>参考文档（私有）</h3><ul>{links}</ul></div>'
 
 
 def icon(name):
@@ -118,7 +123,7 @@ def related_streams(topic):
 
 def probation_figure(root):
     file=root+"assets/probation-timeline.jpg"
-    return f'<figure class="sourcefigure"><a data-zoom href="{file}"><img src="{file}" alt="试用期成长时间线，从 7 月入职到 10 月答辩" loading="lazy"></a><figcaption>语雀《试用期述职》 · 2026 年 10 月 13 日答辩</figcaption></figure>'
+    return f'<figure class="sourcefigure"><a data-zoom href="{file}"><img src="{file}" alt="试用期成长时间线，从 7 月入职到 10 月答辩" loading="lazy"></a><figcaption>2026 年 7 月至 10 月 · 试用期工作时间线</figcaption></figure>'
 
 
 def product_approach(root):
@@ -143,9 +148,11 @@ def phase_directory(root):
 
 
 def metric_cards(m):
-    cards = "".join(f'<div><dt>{e(label)}</dt><dd>{e(value)}</dd><dd class="metric-caption">{e(context)}</dd></div>'
-                    for label, value, context in m["highlights"])
-    return f'<section class="metric-summary" id="metrics"><header><h2>核心指标</h2><span>{e(m["period"])}</span></header><dl>{cards}</dl><a href="#metric-details">查看指标明细与原图 ↓</a></section>'
+    cards = []
+    for label, value, context in m["highlights"]:
+        caption = f'<dd class="metric-caption">{e(context)}</dd>' if context else ""
+        cards.append(f'<div><dt>{e(label)}</dt><dd>{e(value)}</dd>{caption}</div>')
+    return f'<section class="metric-summary" id="metrics"><header><h2>核心指标</h2><span>{e(m["period"])}</span></header><dl>{"".join(cards)}</dl><a href="#metric-details">查看指标明细与原图 ↓</a></section>'
 
 
 def metric_table(group):
@@ -156,16 +163,14 @@ def metric_table(group):
     return f'<div class="metric-scroll" role="region" aria-label="{e(group["title"],quote=True)}" tabindex="0"><table><caption>{e(group["title"])}</caption><thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
 
 
-def metric_evidence(m, record):
+def metric_evidence(m):
     groups = [[] for group in m["groups"]]
     for fig in m["figures"]:
         uri = "../assets/" + fig["file"]
         groups[fig["group"]].append(f'<figure class="metric-figure"><a data-zoom href="{uri}"><img loading="lazy" width="{fig["width"]}" height="{fig["height"]}" src="{uri}" alt="{e(fig["alt"],quote=True)}"></a><figcaption><strong>{e(fig["title"])}</strong><span>{e(fig["caption"])}</span><a class="textlink" href="{uri}" target="_blank" rel="noopener">打开原尺寸图片 ↗</a></figcaption></figure>')
     details = "".join("".join(charts)+metric_table(group) for charts, group in zip(groups, m["groups"]))
     notes = "".join(f'<p class="metric-note">{e(note)}</p>' for note in m.get("notes", []))
-    sources = "".join(f'<a data-metric-source="{e(path,quote=True)}" href="{private_login(path)}">{e(label)}</a>' for label, path in m["sources"])
-    reference = "四个项目的共同 OKR" if record == "okr" else "三个项目的答辩结果"
-    return f'<section class="metric-details" id="metric-details"><h2>指标明细与原图</h2>{details}{notes}<div class="metric-sources"><a href="../records/{record}.html#targets">{reference}</a><span>原始依据（私有）</span>{sources}</div></section>'
+    return f'<section class="metric-details" id="metric-details"><h2>指标明细与原图</h2>{details}{notes}</section>'
 
 
 def record_metrics(slug):
@@ -188,18 +193,17 @@ def workstream_page(w):
     record = "probation" if key in phases[0]["projects"] else "okr"
     entries = [("metrics","核心指标"),("context","产品切入点"),("my-work","我的工作"),("decisions","产品取舍"),("metric-details","指标明细与原图"),("demo","产品演示"),("milestones","项目节奏"),("sources","项目资料")]
     links = "".join(f'<a class="button outline" href="../{e(url,quote=True)}">{e(title)} ↗</a>' for title,url in asset["links"])
-    gallery = figure_gallery([next(f for f in figures if f["file"]==file) for file in asset["figures"]])
+    gallery_items = [next(f for f in figures if f["file"]==file) for file in asset["figures"]]
+    gallery = figure_gallery(gallery_items)
     screen = ""
     if asset.get("screen"):
         screen = f'<figure class="app-shot"><a href="../{e(asset["links"][0][1],quote=True)}"><img src="../assets/{asset["cover"]}" alt="{e(asset["screen"])}"></a><figcaption>{e(asset["screen"])} · 公开演示截图</figcaption></figure>'
     timeline_rows = [(m["when"],m["title"],m["summary"]) for m in w["milestones"]]
     work = "".join(f'<li>{e(point)}</li>' for point in w["work"])
     choices = "".join(f'<p>{e(point)}</p>' for point in w["tradeoffs"])
-    citations = []
-    for source in w["sources"]:
-        target = private_login(source["path"])
-        citations.append(f'<a data-prd="{e(source["path"],quote=True)}" href="{target}">{e(source["title"])}</a>')
-    evidence = '<div class="decision-sources"><span>依据（私有）</span>' + "".join(citations) + '</div>'
+    sources = [{"path":path,"title":label} for label,path in m["sources"]] + w["sources"] + [f["source"] for f in gallery_items]
+    references = source_documents(sources)
+    record_label = "四个项目的共同 OKR" if record == "okr" else "三个项目的答辩结果"
     files = "".join(reading_link(next(m for m in materials if m["slug"]==slug),"../") for slug in asset["readings"])
     topics = "".join(doc_row("../projects/"+slug+".html","专题",by_slug[slug]["title"],"专题资料") for slug in w["legacy"] if slug!="onboarding")
     raw = private_login("项目主线/"+key+".md")
@@ -207,10 +211,10 @@ def workstream_page(w):
 <div class="doc-layout"><article class="reading">{metric_cards(m)}<div class="decision-brief">
 <section id="context"><h2>产品切入点</h2><p>{e(w["background"])}</p></section>
 <section id="my-work"><h2>我的工作</h2><ul>{work}</ul></section>
-<section id="decisions"><h2>产品取舍</h2><div>{choices}</div></section>{evidence}</div>
-{metric_evidence(m,record)}<section id="demo"><h2>产品演示</h2><div class="actions">{links}</div>{screen}{gallery}</section>
+<section id="decisions"><h2>产品取舍</h2><div>{choices}</div></section></div>
+{metric_evidence(m)}<section id="demo"><h2>产品演示</h2><div class="actions">{links}</div>{screen}{gallery}</section>
 <section id="milestones"><h2>项目节奏</h2>{timeline({"milestones":timeline_rows})}</section>
-<section id="sources"><h2>项目资料</h2>{files}{topics}<div class="sourcebox"><a class="textlink" data-stream-source="{key}" href="{raw}">查看本项目的语雀原文与源码（私有）</a></div></section></article>{outline(entries)}</div>'''
+<section id="sources"><h2>项目资料</h2>{files}{topics}<a class="textlink" href="../records/{record}.html#targets">{record_label}</a>{references}<div class="sourcebox"><a class="textlink" data-stream-source="{key}" href="{raw}">查看本项目的语雀原文与源码（私有）</a></div></section></article>{outline(entries)}</div>'''
 
 
 def home():
@@ -238,8 +242,7 @@ def scenario_demo(p):
 
 def source_figure(f, root="../"):
     image = root+"assets/"+f["file"]
-    source=evidence_link(f["project"],"figure",f["file"]) if f.get("project") else ""
-    return f'<figure class="sourcefigure"><a data-zoom href="{e(image)}"><img src="{e(image)}" loading="lazy" alt="{e(f["title"],quote=True)}"></a><figcaption><strong>{e(f["title"])}</strong><span>{e(f["caption"])}</span><small>{e(f["source"])}{source}</small></figcaption></figure>'
+    return f'<figure class="sourcefigure"><a data-zoom href="{e(image)}"><img src="{e(image)}" loading="lazy" alt="{e(f["title"],quote=True)}"></a><figcaption><strong>{e(f["title"])}</strong><span>{e(f["caption"])}</span></figcaption></figure>'
 
 
 def figure_gallery(items):
@@ -259,7 +262,7 @@ def prototype(d):
     target = "../"+d["file"]
     return f'''<div class="prototype"><div class="proto-heading"><div><span class="type">交互原型</span><h3>{e(d["title"])}</h3></div><a class="textlink" href="{e(target)}" target="_blank" rel="noopener">独立打开 Demo</a></div>
 <p>{e(d["caption"])}</p><iframe loading="lazy" sandbox="allow-scripts" referrerpolicy="no-referrer" src="{e(target)}" title="{e(d["title"],quote=True)}"></iframe>
-<small>{e(d["source"])}{evidence_link(d["project"],"demo",d["project"])}</small></div>'''
+</div>'''
 
 
 def demo_directory():
@@ -302,6 +305,7 @@ def project_page(p):
     slug = p["slug"]
     imgs = project_figures(slug)
     d = project_demo(slug)
+    references = source_documents([f["source"] for f in imgs] + ([d["source"]] if d else []))
     entries = [("context","商家场景"),("decisions","设计决策"),("demo","产品演示")]
     entries += ([("figures","原型配图")] if imgs else []) + [("milestones","项目节奏"),("sources","项目资料")]
     files = "".join(reading_link(m,"../") for m in materials if m["project"] == slug)
@@ -313,7 +317,7 @@ def project_page(p):
 <div class="doc-layout"><div class="reading"><section id="context"><h2>商家场景</h2><p>{e(p["background"])}</p></section>
 <section id="decisions"><h2>设计决策</h2>{decisions(p)}</section><section id="demo"><h2>产品演示</h2>{prototype(d)}{figure_gallery(imgs)}{scenario_demo(p)}</section>
 <section id="milestones"><h2>项目节奏</h2>{timeline(p)}</section>
-<section id="sources"><h2>项目资料</h2>{files}<h3>参考文档</h3>{source_list(p)}<!-- PRIVATE_SOURCE_BEGIN -->{original}<!-- PRIVATE_SOURCE_END --><!-- LOCAL_PROJECT --></section></div>{outline(entries)}</div>'''
+<section id="sources"><h2>项目资料</h2>{files}<h3>项目文档</h3>{source_list(p)}{references}<!-- PRIVATE_SOURCE_BEGIN -->{original}<!-- PRIVATE_SOURCE_END --><!-- LOCAL_PROJECT --></section></div>{outline(entries)}</div>'''
 
 
 def note_page(p):
@@ -330,11 +334,12 @@ def record_page(r):
     related = stream_links(phases[0]["projects"] if r["slug"]=="probation" else (
         phases[1]["projects"] if r["slug"]=="okr" else list(streams)), "../")
     target = record_metrics(r["slug"])
-    entries = [("overview",record_heading)] + ([("targets","指标对照")] if target else []) + [("originals","语雀原文归档"),("related","相关项目")]
+    entries = [("overview",record_heading)] + ([("targets","指标对照")] if target else []) + [("related","相关项目"),("originals","语雀原文归档")]
     return f'''{crumb("个人工作记录","index.html",r["title"])}{pagehead(r["title"],r["summary"])}
 <div class="doc-layout"><article class="article"><section id="overview"><h2>{e(record_heading)}</h2>{''.join('<p>'+e(t)+'</p>' for t in r["paragraphs"])}</section>
-{target}<section id="originals"><h2>语雀原文归档</h2>{probation_figure("../") if r["slug"]=="probation" else ""}{originals}</section>
-<section id="related"><h2>相关项目</h2>{related}</section></article>{outline(entries)}</div>'''
+{target}<section id="related"><h2>相关项目</h2>{related}</section>
+<section id="originals"><h2>语雀原文归档</h2>{probation_figure("../") if r["slug"]=="probation" else ""}{originals}</section>
+</article>{outline(entries)}</div>'''
 
 
 def library():
@@ -364,13 +369,15 @@ def article(m):
     p=by_slug[m["project"]]
     image=""
     if m.get("image"):
-        image=source_figure({"title":m["title"],"caption":m.get("caption",""),"source":m["source"],"file":m["image"]})
-    added = "".join(source_figure(f) for f in project_figures(p["slug"]) if f.get("reading")==m["slug"])
+        image=source_figure({"title":m["title"],"caption":m.get("caption",""),"file":m["image"]})
+    items = [f for f in project_figures(p["slug"]) if f.get("reading")==m["slug"]]
+    added = "".join(source_figure(f) for f in items)
+    references = source_documents(m.get("sources", []) + [f["source"] for f in items])
+    source_title = "" if m.get("sources") else f'<p class="reading-source">{e(m["source"])}</p>'
     owners=[key for key,asset in stream_assets.items() if m["slug"] in asset["readings"]]
     related=stream_links(owners,"../") if owners else doc_row("../projects/"+p["slug"]+".html","专题",p["title"],"相关演示与资料")
     return f'''{crumb("文档索引","../library.html",p["title"])}<article class="article single"><div class="headmeta"><span>{e(p["title"])}</span><span>{e(m["date"])}</span></div>
-{pagehead(m["title"])}{''.join('<p>'+e(t)+'</p>' for t in m["paragraphs"])}{added}{image}<div class="sourcebox"><strong>文档来源</strong><p>{e(m["source"])}</p></div>
-{related}</article>'''
+{pagehead(m["title"])}{''.join('<p>'+e(t)+'</p>' for t in m["paragraphs"])}{added}{image}{related}{references}{source_title}</article>'''
 
 
 def about():
@@ -404,6 +411,8 @@ def validate_content():
     assert all(item["project"] in streams for item in plan["approach"])
     assert len(cases)==len(by_slug)
     assert len({m["slug"] for m in materials})==len(materials)
+    for item in figures+demos:
+        assert item["source"]["title"] and re.fullmatch(r"requirements/[a-z0-9-]+\.md",item["source"]["path"])
     for m in materials+figures+demos:
         assert m["project"] in by_slug
     for m in materials:

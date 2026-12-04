@@ -4,8 +4,11 @@
     "title": "经营周报 · 流量来源分析",
     "file": "demos/traffic-channels.html",
     "preview": "traffic-channels.png",
-    "caption": "切换访客、询盘、TM 咨询和商机转化率，比较各渠道表现。",
-    "source": "来源于语雀《星等级接入店铺经营分析》的周报原型。图表和对标表使用演示数据。"
+    "caption": "用示例数据切换访客、询盘、TM 咨询和商机转化率，比较各渠道表现。",
+    "source": {
+      "title": "星等级接入店铺经营分析",
+      "path": "requirements/star-rating-report.md"
+    }
   },
   {
     "project": "accio-for-u",
@@ -13,7 +16,10 @@
     "file": "demos/strategy-comparison.html",
     "preview": "strategy-comparison.png",
     "caption": "切换选品与接待场景，查看策略引用和技能选择两项实验条件。",
-    "source": "来源于语雀《Accio for U 一期使用手册及典型产物》的策略对照附件，展示选品和接待实验的分组条件。"
+    "source": {
+      "title": "Accio for U 一期使用手册及典型产物",
+      "path": "requirements/a4u-handbook.md"
+    }
   },
   {
     "project": "enablement",
@@ -21,7 +27,10 @@
     "file": "demos/merchant-prompts.html",
     "preview": "merchant-prompts.png",
     "caption": "选择一个业务场景，复制提问并补充自己的商品或店铺资料。",
-    "source": "来源于语雀归档的《Accio for U 商家使用手册》。商品和市场使用通用示例。"
+    "source": {
+      "title": "11 月 9 日周会 · 商家使用手册",
+      "path": "requirements/merchant-guide-review.md"
+    }
   },
   {
     "project": "onboarding",
@@ -29,7 +38,10 @@
     "file": "demos/opportunity-subscription.html",
     "preview": "opportunity-subscription.png",
     "caption": "设置采购主题、目标市场和信息来源，查看配置如何写入任务提问。",
-    "source": "来源于语雀首用流程 PRD 引用的 V5 原型。沿用配置与提问生成逻辑，店铺类目使用示例值。"
+    "source": {
+      "title": "首用 PRD · 绑店与新手任务",
+      "path": "requirements/onboarding-prd.md"
+    }
   },
   {
     "project": "evaluation",
@@ -37,6 +49,9 @@
     "file": "demos/evaluation-inputs.html",
     "preview": "evaluation-inputs.png",
     "caption": "切换评测任务和补充说明，核对门店范围、统计周期以及缺失数据的处理要求。",
-    "source": "来源于语雀归档的《看板评测报告》。保留任务与澄清说明的切换、折叠和复制操作。"
+    "source": {
+      "title": "10 月 26 日周会 · 看板评测",
+      "path": "requirements/dashboard-evaluation-review.md"
+    }
   }
 ]
