@@ -284,6 +284,13 @@ h3 { font-size: 1.04rem }
 .reading .decision-brief h2 { margin:0; color:var(--blue-dark); font-size:.94rem; line-height:1.72; }
 .reading .decision-brief p,.reading .decision-brief ul { margin:0; line-height:1.72; color:#293a50; font-size:.96rem; }
 .decision-brief li+li,.decision-brief p+p { margin-top:4px; }
+.work-list { margin:0; padding-left:1.6em; }
+.work-list li { padding-left:.22em; }
+.work-list li::marker { font-weight:600; color:var(--blue-dark); }
+.work-list li+li { margin-top:12px; }
+.work-list li>strong { display:block; line-height:1.6; color:var(--ink); }
+.reading .decision-brief .work-impact { border-left:3px solid #a4bfe8; margin-top:15px; padding-left:12px; }
+.work-impact strong { margin-right:.65em; }
 @media(max-width:1100px) { .approach ul { grid-template-columns:1fr 1fr; } .approach li:nth-child(odd) { border-left:0; padding-left:0; } .approach li:nth-child(n+3) { border-top:1px solid var(--line); } }
 @media(max-width:520px) { .approach li { padding:10px 8px; } .approach h3,.approach li p { font-size:.85rem; } .project-lead p { font-size:.99rem; } .decision-brief>section { grid-template-columns:1fr; gap:4px; padding:10px 0; } }
 

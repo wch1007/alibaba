@@ -131,7 +131,7 @@ def product_approach(root):
     for item in plan["approach"]:
         url = root + "workstreams/" + item["project"] + ".html"
         items.append(f'<li><h3><span>{e(item["layer"])}</span>{e(item["question"])}</h3><p>{e(item["answer"])}</p><a class="textlink" href="{url}">{e(item["link"])}</a></li>')
-    return '<section class="approach" aria-labelledby="product-thinking"><h2 id="product-thinking">我怎样做面向商家的 ToB AI 产品</h2><ul>'+''.join(items)+'</ul></section>'
+    return '<section class="approach" aria-labelledby="product-thinking"><h2 id="product-thinking">面向商家的 ToB AI 产品设计</h2><ul>'+''.join(items)+'</ul></section>'
 
 
 def phase_directory(root):
@@ -199,7 +199,8 @@ def workstream_page(w):
     if asset.get("screen"):
         screen = f'<figure class="app-shot"><a href="../{e(asset["links"][0][1],quote=True)}"><img src="../assets/{asset["cover"]}" alt="{e(asset["screen"])}"></a><figcaption>{e(asset["screen"])} · 公开演示截图</figcaption></figure>'
     timeline_rows = [(m["when"],m["title"],m["summary"]) for m in w["milestones"]]
-    work = "".join(f'<li>{e(point)}</li>' for point in w["work"])
+    work = "".join(f'<li><strong>{e(item["title"])}</strong><p>{e(item["body"])}</p></li>' for item in w["work"])
+    result = f'<p class="work-impact"><strong>综合成效</strong>{e(w["work_result"])}</p>' if w.get("work_result") else ""
     choices = "".join(f'<p>{e(point)}</p>' for point in w["tradeoffs"])
     sources = [{"path":path,"title":label} for label,path in m["sources"]] + w["sources"] + [f["source"] for f in gallery_items]
     references = source_documents(sources)
@@ -210,7 +211,7 @@ def workstream_page(w):
     return f'''{crumb("项目目录","../projects/index.html",phase_names[key])}<header class="project-lead"><h1>{e(w["title"])}</h1><p>{e(w["summary"])}</p></header>
 <div class="doc-layout"><article class="reading">{metric_cards(m)}<div class="decision-brief">
 <section id="context"><h2>产品切入点</h2><p>{e(w["background"])}</p></section>
-<section id="my-work"><h2>我的工作</h2><ul>{work}</ul></section>
+<section id="my-work"><h2>我的工作</h2><div><ol class="work-list">{work}</ol>{result}</div></section>
 <section id="decisions"><h2>产品取舍</h2><div>{choices}</div></section></div>
 {metric_evidence(m)}<section id="demo"><h2>产品演示</h2><div class="actions">{links}</div>{screen}{gallery}</section>
 <section id="milestones"><h2>项目节奏</h2>{timeline({"milestones":timeline_rows})}</section>
@@ -406,6 +407,7 @@ def validate_content():
         assert set(w["legacy"]) <= by_slug.keys()
     for w in streams.values():
         assert w["work"] and w["tradeoffs"] and w["sources"]
+        assert all(item["title"] and item["body"] for item in w["work"])
         for source in w["sources"]:
             assert re.fullmatch(r"(?:requirements|records)/[a-z0-9-]+\.md",source["path"])
     assert all(item["project"] in streams for item in plan["approach"])
