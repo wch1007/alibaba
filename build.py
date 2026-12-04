@@ -181,7 +181,7 @@ def record_metrics(slug):
         for key in phases[0]["projects"]:
             m = metrics["projects"][key]
             label, value, _ = m["highlights"][0]
-            group["rows"].append([streams[key]["title"], label + " " + value, m["period"]])
+            group["rows"].append([streams[key]["title"], label + " " + value, m.get("probation_period", m["period"])])
         return '<section class="metric-details" id="targets"><h2>答辩结果</h2>' + metric_table(group) + '</section>'
     return ""
 
