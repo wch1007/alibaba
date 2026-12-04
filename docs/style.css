@@ -269,6 +269,7 @@ h3 { font-size: 1.04rem }
 
 .approach { margin: 21px 0 24px; }
 .approach h2 { font-size:1.27rem; margin:0 0 12px; }
+.approach .sectiontop h2 { margin:0; }
 .approach ul { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; padding:0; border-block:1px solid var(--line); }
 .approach li { min-width:0; padding:15px 15px 13px; border-left:1px solid var(--line); }
 .approach li:first-child { border-left:0; padding-left:0; }

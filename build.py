@@ -20,6 +20,8 @@ cases = load("cases") + load("fieldwork")
 by_slug = {p["slug"]: p for p in cases}
 materials = load("materials") + load("posters")
 records = load("records")
+perspective_title, *perspective_paragraphs = (ROOT / "content" / "accio-work.txt").read_text(encoding="utf-8").strip().split("\n\n")
+perspective_path = "records/accio-work.html"
 figures = load("figures")
 demos = load("demos")
 plan = load("workstreams")
@@ -131,7 +133,7 @@ def product_approach(root):
     for item in plan["approach"]:
         url = root + "workstreams/" + item["project"] + ".html"
         items.append(f'<li><h3><span>{e(item["layer"])}</span>{e(item["question"])}</h3><p>{e(item["answer"])}</p><a class="textlink" href="{url}">{e(item["link"])}</a></li>')
-    return '<section class="approach" aria-labelledby="product-thinking"><h2 id="product-thinking">面向商家的 ToB AI 产品设计</h2><ul>'+''.join(items)+'</ul></section>'
+    return f'<section class="approach" aria-labelledby="product-thinking"><header class="sectiontop"><h2 id="product-thinking">面向商家的 ToB AI 产品设计</h2><a class="textlink" href="{root}{perspective_path}">{e(perspective_title)}</a></header><ul>'+''.join(items)+'</ul></section>'
 
 
 def phase_directory(root):
@@ -360,6 +362,7 @@ def library():
         add("专题资料",owners+" "+p["summary"],doc_row("projects/"+p["slug"]+".html","专题",p["title"],"专题资料"))
     for r in records:
         add("个人记录",r["summary"],doc_row("records/"+r["slug"]+".html","档案",r["title"],"个人工作记录"))
+    add("个人记录"," ".join(perspective_paragraphs),doc_row(perspective_path,"随笔",perspective_title,"产品思考"))
     return f'''{crumb("工作空间","index.html","文档索引")}{pagehead("文档索引")}
 <section data-collection class="library"><label class="searchlabel">{icon("search")}<input id="library-search" type="search" aria-label="搜索文档" placeholder="搜索标题、项目或正文关键词" data-searchbox></label>
 {filters([p["title"] for p in phases]+["专题资料","个人记录"])}<div class="list-head"><span>类型</span><span>文档名称</span><span>时间 / 分类</span></div><div class="readinglist">{''.join(entries)}</div>
@@ -440,8 +443,11 @@ def build():
         write("workstreams/"+key+".html",shell(w["title"],workstream_page(w),"../","projects",w["summary"],key))
     for r in records:
         write("records/"+r["slug"]+".html",shell(r["title"],record_page(r),"../","records",r["summary"]))
+    paragraphs = "".join("<p>"+e(paragraph)+"</p>" for paragraph in perspective_paragraphs)
+    perspective = crumb("个人工作记录","index.html",perspective_title) + '<article class="article single">'+pagehead(perspective_title)+paragraphs+'</article>'
+    write(perspective_path,shell(perspective_title,perspective,"../","records",perspective_paragraphs[0]))
     indexes = [
-        ("records","个人工作记录","records",[(r["slug"],"档案",r["title"],"导读与原件") for r in records]),
+        ("records","个人工作记录","records",[(r["slug"],"档案",r["title"],"导读与原件") for r in records] + [("accio-work","随笔",perspective_title,"产品思考")]),
         ("reading","产品文档","materials",[(m["slug"],"图文" if m.get("image") else "文档",m["title"],m["date"]) for m in materials]),
         ("notes","项目笔记","materials",[(p["slug"],"笔记",p["title"],p["period"]) for p in cases]),
 
